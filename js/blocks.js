@@ -2,6 +2,8 @@ import { state } from "./state.js";
 import { saveField } from "./userData.js";
 import { markPacedCompletion, renderStep, renderStepSquares, saveLessonResult, showLessonEndScreen } from "./lesson.js";
 import { renderRich } from "./math/rich.js";
+import { checkAnswer } from "./math/check.js";
+import { renderMathProblemBlock, revealMath, showMathError } from "./math/mathBlock.js";
 
 export function renderBlocks(blocks) {
     blocks.forEach(block => {
@@ -10,6 +12,7 @@ export function renderBlocks(blocks) {
        else if (block.type == "image") renderImageBlock(block);
        else if (block.type == "multipleChoice") renderMultipleChoiceBlock(block);
        else if (block.type == "imageLabel") renderImageLabelBlock(block);
+       else if (block.type == "mathProblem") renderMathProblemBlock(block);
        else if (block.type == "submit") renderSubmitBlock(block);
     });
 }
@@ -137,6 +140,8 @@ function renderSubmitBlock(block) {
                 return !state.activeBlockAnswers[id] || state.activeBlockAnswers[id].length === 0
             } else if (targetBlock.type === "imageLabel") {
                 return targetBlock.points.some(point => state.activeBlockAnswers[id]?.[point.id] === undefined)
+            } else if (targetBlock.type === "mathProblem") {
+                return !(state.activeBlockAnswers[id] || "").trim();
             }
         });
         if (unanswered) {
@@ -145,6 +150,17 @@ function renderSubmitBlock(block) {
             uaFeedback.className = "block-feedback";
             state.lessonScrollArea.appendChild(uaFeedback);
             return;
+        }
+        const mathResults = {};
+        for (const id of block.targets) {
+            const tb = findBlockById(id);
+            if (tb.type !== "mathProblem") continue;
+            const res = checkAnswer(tb, state.activeMath[id].instance, state.activeBlockAnswers[id]);
+            if (res.error) {
+                showMathError(id, res.error);
+                return;
+            }
+            mathResults[id] = res;
         }
         state.lessonScrollArea.querySelectorAll(".block-feedback").forEach(el => el.remove());
         state.lessonScrollArea.scrollTo({ top:0, behavior: "smooth"});
@@ -188,6 +204,13 @@ function renderSubmitBlock(block) {
                     feedbackText = isCorrect ? targetBlock.correctFeedback : targetBlock.incorrectFeedback;
                     if (!isCorrect) allCorrect = false;
                     if (isCorrect) correctCount++;
+                } else if (targetBlock.type === "mathProblem") {
+                    const res = mathResults[targetId];
+                    isCorrect = res.correct;
+                    feedbackText = isCorrect ? (targetBlock.correctFeedback ?? "Correct!") : (targetBlock.incorrectFeedback ?? "Not quite.");
+                    if (!isCorrect) allCorrect = false;
+                    if (isCorrect) correctCount++;
+                    revealMath(targetBlock, res.expected);
                 }
                 const feedback = document.createElement("p");
                 feedback.className = "block-feedback";

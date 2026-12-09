@@ -1,0 +1,40 @@
+{
+  "name": "Math Problems",
+  "icon": "assets/icon/pen.svg",
+  "blocks": [
+    { "type": "heading", "level": 2, "text": "Try a few" },
+    { "type": "text", "content": "Type your answers." },
+    {
+      "id": "m1",
+      "type": "mathProblem",
+      "prompt": "What is $[[a]] \\times [[b]]$?",
+      "params": { "a": { "int": [3, 12] }, "b": { "int": [3, 12] } },
+      "derived": { "c": "a*b" },
+      "answerType": "number",
+      "answer": "c",
+      "solution": "$[[a]] \\times [[b]] = [[c]]$"
+    },
+    {
+      "id": "m2",
+      "type": "mathProblem",
+      "prompt": "Write $\\frac{[[n]]}{[[d]]}$ in simplest form.",
+      "params": { "k": { "int": [2, 5] }, "p": { "int": [1, 5] }, "r": { "int": [6, 9] } },
+      "derived": { "n": "k*p", "d": "k*r" },
+      "constraints": ["gcd(p, r) == 1"],
+      "answerType": "fraction",
+      "simplified": true,
+      "answer": "p/r",
+      "solution": "Divide the top and bottom by $[[k]]$."
+    },
+    {
+      "id": "m3",
+      "type": "mathProblem",
+      "prompt": "Expand $(x [[a|signed]])^2$.",
+      "params": { "a": { "int": [-6, 6], "not": [0] } },
+      "answerType": "expression",
+      "answer": "(x+a)^2",
+      "solution": "Use $(x+a)^2 = x^2 + 2ax + a^2$."
+    },
+    { "id": "submit1", "type": "submit", "targets": ["m1", "m2", "m3"] }
+  ]
+}

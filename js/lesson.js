@@ -168,6 +168,7 @@ export async function startLesson(lesson, section) {
 export function renderStep(index) {
     state.activeStepIndex = index;
     state.activeBlockAnswers = {};
+    state.activeMath = {};
     state.lessonScrollArea.innerHTML = "";
     state.lessonBar.querySelector(".lesson-bar-action-btn")?.remove();
     state.lessonScrollArea.scrollTop = 0;

@@ -19,10 +19,10 @@ function roundTo(value, places) {
 }
 
 function clean(text) {
-    return text.trim().replaceAll("−", "-").replaceAll("×", "*").replaceAll("÷", "/");
+    return text.trim().replaceAll("−", "-").replaceAll("×", "*").replaceAll("÷", "/").replaceAll("√", "sqrt").replaceAll("π", "pi");
 }
 
-function readTree(text) {
+export function readTree(text) {
     const txt = clean(text);
     if (txt === "") return { error: "Please type an answer."};
     try {
