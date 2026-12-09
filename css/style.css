@@ -1775,3 +1775,12 @@ button:disabled {
 .red-div {background:#F8D7DA;border-radius:15px;padding:15px;margin:5px 10px;}
 .lesson-end-signin {margin-top:1.5rem;text-align:center;}
 .lesson-end-signin p {margin-bottom:.6rem; }
+.math-problem {margin: 18px 0;}
+.math-input {width:100%;box-sizing:border-box; padding:12px 14px;font-size:18px; font-family:inherit; color:inherit; background:var(--surface); border:2px solid #ccc; border-radius:8px;}
+.math-input:focus {outline:none; border-color:var(--accent);}
+.math-input:disabled {opacity:.7;}
+.math-preview {min-height:44px;padding:8px 4px; font-size:20px;}
+.math-keys {display:flex; flex-wrap:wrap; gap:8px; margin:6px 0;}
+.math-keys button {min-width:44px; padding:8px 12px; font-size:18px;}
+.math-error {color:#c0392b; margin:6px 0; min-height:1em;}
+.math-solution {margin-top:14px; padding:14px 16px; border-left:4px solid var(--accent); background:rgba(0,0,0,.05);}

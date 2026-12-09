@@ -4,6 +4,7 @@ export const state = {
     catalogData: [],
     activeCD: null,
     activeBlockAnswers: {},
+    activeMath: {},
     activeLessonData: null,
     activeBundleCourseId: null,
     activeCurriculumEntry: null,

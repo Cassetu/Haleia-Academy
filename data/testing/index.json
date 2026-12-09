@@ -38,6 +38,12 @@
               "title": "Sequential Multiple Choice",
               "type": "sequential",
               "path": "data/testing/test-course/section-1-0/1-sequence-mcq.json"
+            },
+            {
+              "id": "math-1",
+              "title": "Math Problems",
+              "type": "mathProblem",
+              "path": "data/testing/test-course/section-1-0/1-math.json"
             }
           ]
         }
