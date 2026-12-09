@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { saveField } from "./userData.js";
 import { markPacedCompletion, renderStep, renderStepSquares, saveLessonResult, showLessonEndScreen } from "./lesson.js";
+import { renderRich } from "./math/rich.js";
 
 export function renderBlocks(blocks) {
     blocks.forEach(block => {
@@ -15,13 +16,13 @@ export function renderBlocks(blocks) {
 
 function renderHeadingBlock(block) {
     const lessonContent = document.createElement("h" + block.level);
-    lessonContent.textContent = block.text;
+    renderRich(lessonContent, block.text);
     state.lessonScrollArea.appendChild(lessonContent);
 }
 
 function renderTextBlock(block) {
     const lessonContent = document.createElement("p");
-    lessonContent.textContent = block.content;
+    renderRich(lessonContent, block.content);
     state.lessonScrollArea.appendChild(lessonContent);
 }
 
@@ -34,7 +35,7 @@ function renderImageBlock(block) {
     img.alt = block.alt;
     if (block.caption) {
         const caption = document.createElement("p");
-        caption.textContent = block.caption;
+        renderRich(caption, block.caption);
         lessonContent.appendChild(caption);
     }
     state.lessonScrollArea.appendChild(lessonContent);
@@ -44,7 +45,7 @@ function renderMultipleChoiceBlock(block) {
     const lessonContent = document.createElement("div");
     block.options.forEach(option => {
         const button = document.createElement("button");
-        button.textContent = option.text;
+        renderRich(button, option.text);
         button.onclick = () => {
             if (block.allowMultiple) {
                 button.classList.toggle("b-option-selected");
@@ -85,7 +86,7 @@ function renderImageLabelBlock(block) {
         point.options.forEach(option => {
             const optionPt = document.createElement("option");
             optionPt.value = option.id
-            optionPt.textContent = option.text;
+            renderRich(optionPt, option.text);
             marker.appendChild(optionPt);
         });
         pWrapper.style.left = point.x + "%"
@@ -190,7 +191,7 @@ function renderSubmitBlock(block) {
                 }
                 const feedback = document.createElement("p");
                 feedback.className = "block-feedback";
-                feedback.textContent = feedbackText;
+                renderRich(feedback, feedbackText);
                 state.lessonScrollArea.appendChild(feedback);
             });
             state.stepResults[state.activeStepIndex] = { allCorrect, correct:correctCount, total: block.targets.length};
