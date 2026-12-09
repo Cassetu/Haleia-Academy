@@ -15,6 +15,8 @@
     { "type": "image", "src": "assets/documents/6c6c961d-9a6c-4bc9-a4ab-f9535fe999b2.svg", "alt": "Description" },
     { "type": "text", "content": "To subtract using ten frames, we can fill in the frame with the larger number and then remove squares to represent the smaller number. For example, if we want to subtract 3 from 7, we would fill in seven squares on the ten frame and then remove three squares. This would leave us with four squares filled in, which represents the difference." },
     { "type": "image", "src": "assets/documents/52439fef-999e-49fb-b88c-a4c36ab378fe.svg", "alt": "Description" },
+    { "type": "heading", "level": 1, "text": "How can we use number lines to help add and subtract?"},
+    { "type": "text", "content": "We can use the number line to visually represent the two numbers being added or subtracted. For example, to solve 7 + 9, we can mark both 7 and 9 on the number line. Then we can see that adding the two numbers together will result in a sum 16." },
     { "id": "submit1", "type": "submit", "targets": [] }
   ]
 }
