@@ -70,18 +70,18 @@ function collectVars(node, found = new Set()) {
 }
 
 function hasVar(node) {
-    return CollectVars(node).size > 0;
+    return collectVars(node).size > 0;
 }
 
 function isExpanded(node) {
-    const plain = n => { while (n.t === "neg") n = n.a; return ; };
+    const plain = n => { while (n.t === "neg") n = n.a; return n; };
     if (node.t === "neg") return isExpanded(node.a);
     if (node.t === "call") return node.args.every(isExpanded);
     if (node.t !== "bin") return true;
     const a = plain(node.a), b = plain(node.b);
     const sum = n => n.t === "bin" && (n.op === "+" || n.op === "-");
     if (node.op === "*") {
-        if (hasVar(a) & hasVar(b)) return false;
+        if (hasVar(a) && hasVar(b)) return false;
         if (sum(a) || sum(b)) return false;
     }
     if (node.op === "^" && a.t !== "var" && a.t !== "num") return false;
