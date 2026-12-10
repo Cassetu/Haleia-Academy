@@ -29,10 +29,13 @@
     {
       "id": "m3",
       "type": "mathProblem",
-      "prompt": "Expand $(x [[a|signed]])^2$.",
+      "prompt": "Expand $(x [[a|signed]])^2$ completely.",
       "params": { "a": { "int": [-6, 6], "not": [0] } },
+      "derived": { "b": "2*a", "c": "a^2" },
       "answerType": "expression",
+      "form": "expanded",
       "answer": "(x+a)^2",
+      "answerDisplay": "$x^2 [[b|signed]]x + [[c]]$",
       "solution": "Use $(x+a)^2 = x^2 + 2ax + a^2$."
     },
     { "id": "submit1", "type": "submit", "targets": ["m1", "m2", "m3"] }
