@@ -69,6 +69,26 @@ function collectVars(node, found = new Set()) {
     return found;
 }
 
+function hasVar(node) {
+    return CollectVars(node).size > 0;
+}
+
+function isExpanded(node) {
+    const plain = n => { while (n.t === "neg") n = n.a; return ; };
+    if (node.t === "neg") return isExpanded(node.a);
+    if (node.t === "call") return node.args.every(isExpanded);
+    if (node.t !== "bin") return true;
+    const a = plain(node.a), b = plain(node.b);
+    const sum = n => n.t === "bin" && (n.op === "+" || n.op === "-");
+    if (node.op === "*") {
+        if (hasVar(a) & hasVar(b)) return false;
+        if (sum(a) || sum(b)) return false;
+    }
+    if (node.op === "^" && a.t !== "var" && a.t !== "num") return false;
+    if (node.op === "/" && hasVar(b)) return false;
+    return isExpanded(node.a) && isExpanded(node.b);
+}
+
 function checkNumber(block, instance, input) {
     let expected = calc(block.answer, instance.values);
     if (block.places !== undefined) expected = roundTo(expected, block.places);
@@ -117,7 +137,11 @@ function checkExpression(block, instance, input) {
         if(!sameValue(got, want)) return { correct: false, expected: shown };
         used++;
     }
-    return { correct: used >= (free.length ? 5 : 1), expected: shown };
+    const correct = used >= (free.length ? 5 : 1);
+    if (correct && block.form === "expanded" && !isExpanded(mine.ast)) {
+        return { error: "Expand it fully." };
+    }
+    return { correct, expected: shown };
 }
 
 function checkSet(block, instance, input) {
