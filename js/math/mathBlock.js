@@ -13,6 +13,16 @@ const KEYS = {
     set: [",", "-"]
 };
 const INSERT = { "√": "√(" };
+const LABELS = {
+    "/": "Insert fraction bar",
+    "√": "Insert square root",
+    "^": "Insert power",
+    "(": "Insert open bracket",
+    ")": "Insert close bracket",
+    "π": "Insert pi",
+    ",": "Insert comma",
+    "-": "Insert minus"
+};
 
 function drawPreview(box, text, isSet) {
     box.textContent = "";
@@ -67,16 +77,19 @@ export function renderMathProblemBlock(block) {
     input.autocomplete = "off";
     input.spellcheck = false;
     input.placeholder = "Type your answer";
+    input.setAttribute("aria-label", "Your answer");
     const preview = document.createElement("div");
     preview.className = "math-preview";
     const errBox = document.createElement("p");
     errBox.className = "math-error";
+    errBox.setAttribute("role", "status");
     const keys = document.createElement("div");
     keys.className = "math-keys";
     (block.keys || KEYS[kind] || []).forEach(k => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = k;
+        btn.setAttribute("aria-label", LABELS[k] ?? "Insert " + k);
         btn.onclick = () => {
             input.focus();
             input.setRangeText(INSERT[k] ?? k, input.selectionStart, input.selectionEnd, "end");

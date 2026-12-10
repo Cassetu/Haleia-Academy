@@ -3,6 +3,12 @@ import { isQ, toNumber,parse, evaluate, MathError, calc } from "./expr.js"
 import { makeRng } from "./rng.js"
 
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const HINTS = {
+    number: "Type a number like 12 or -2.5",
+    fraction: "Type a fraction like 3/4",
+    expression: "Write it with x, like x^2 + 3x",
+    set: "List numbers with commas, like 2, -5"
+};
 
 function sameValue(a, b) {
     if (isQ(a) && isQ(b)) { return a.n === b.n && a.d === b.d;}
@@ -22,24 +28,24 @@ function clean(text) {
     return text.trim().replaceAll("−", "-").replaceAll("×", "*").replaceAll("÷", "/").replaceAll("√", "sqrt").replaceAll("π", "pi");
 }
 
-export function readTree(text) {
+export function readTree(text, kind = "number") {
     const txt = clean(text);
     if (txt === "") return { error: "Please type an answer."};
     try {
         return { ast: parse(txt, {implicit: true}) };
     } catch (err) {
-        return { error: "Try something like 3/4 or -2.5" };
+        return { error: HINTS[kind] };
     }
 }
 
-function readInput(text, vars) {
-    const tree = readTree(text);
+function readInput(text, vars, kind = "number") {
+    const tree = readTree(text, kind);
     if (tree.error) return tree;
     try {
         return { ast: tree.ast, value: evaluate(tree.ast, vars) };
     } catch (err) {
         if (err instanceof MathError) return { error: "That math isn't possible, check for dividing by zero." };
-        return { error: "Try something like 3/4 or -2.5" };
+        return { error: HINTS[kind] };
     }
 }
 
@@ -99,7 +105,7 @@ function checkNumber(block, instance, input) {
 
 function checkFraction(block, instance, input) {
     const expected = calc(block.answer, instance.values);
-    const got = readInput(input);
+    const got = readInput(input, undefined, "fraction");
     if(got.error) return got;
     let correct = sameValue(got.value, expected);
     if (correct && block.simplified && !isSimplified(got.ast)) correct = false;
@@ -107,7 +113,7 @@ function checkFraction(block, instance, input) {
 }
 
 function checkExpression(block, instance, input) {
-    const mine = readTree(input);
+    const mine = readTree(input, "expression");
     if (mine.error) return mine;
     const target = parse(block.answer, {implicit: true});
     const shown = block.answerDisplay ? fillTemplate(block.answerDisplay, instance.values) : block.answer;
@@ -148,7 +154,7 @@ function checkSet(block, instance, input) {
     const want = block.answer.map(a => calc(a, instance.values));
     const got = [];
     for (const piece of clean(input).split(",")) {
-        const one = readInput(piece);
+        const one = readInput(piece, undefined, "set");
         if (one.error) return one;
         got.push(one.value);
     }
