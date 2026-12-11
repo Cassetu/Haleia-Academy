@@ -191,7 +191,6 @@ export async function collectQuestions(data, settings) {
         const content = fetchedContents[i];
         const allBlocks = content.steps ? content.steps.flatMap(s => s.blocks) : (content.blocks || []);
         allBlocks.forEach(block => {
-            if(block.type !== "multipleChoice") return;
             if (block.type !== "multipleChoice" && block.type !== "mathProblem") return;
             out.push({
                 block: block,
