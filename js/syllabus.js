@@ -23,7 +23,7 @@ function findProjectLesson(data) {
 }
 
 export async function openCourseHome(entry) {
-    history.pushState({}, "", `?view=curriculum-home&id=${entry.id}`);
+    history.pushState({}, "", `?view=course-home&id=${entry.id}`);
     state.activeCourseEntry = entry;
     switchView("view-syllabus", entry.title);
     setActiveNavBtn(null);

@@ -228,7 +228,7 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
         btn.textContent = "Sign in to save (current progress will be carried over)";
         btn.onclick = () => {
             const id = state.activeCourseEntry?.id;
-            remReturnTo(id ? `?view=curriculum-home&id=${id}` : "?view=explorer");
+            remReturnTo(id ? `?view=course-home&id=${id}` : "?view=explorer");
             history.pushState({}, "", "?view=signin");
             routeFromURL();
         };

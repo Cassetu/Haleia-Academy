@@ -28,7 +28,7 @@ export async function routeFromURL() {
     const id = params.get("id");
     const tab = params.get("tab");
     const parentId = params.get("parentId");
-    const guestApp = ["explorer","syllabus","curriculum-home", "hub"].includes(view);
+    const guestApp = ["explorer","syllabus","course-home", "hub"].includes(view);
 
     if (!state.currentUser && !guestApp) {
         if (view === "courses") {
@@ -51,7 +51,7 @@ export async function routeFromURL() {
     if (view === "hub") {
         navHub.click();
         if (tab) openHub(tab);
-    } else if (view === "curriculum-home") {
+    } else if (view === "course-home") {
         const entry = state.catalogData.find(c => c.id === id);
         if (entry) openCourseHome(entry);
         else navExplorer.click();
