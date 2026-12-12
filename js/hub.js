@@ -41,7 +41,7 @@ async function buildPracticePanel() {
         content.innerHTML = `
             <div class="hub-empty-state">
                 <img src="assets/abstract/abstract2.svg" alt="abstract empty" width="25%" height="25%">
-                <p class="hub-empty-text">No Curriculums Active.</p>
+                <p class="hub-empty-text">No Courses Active.</p>
             </div>
         `;
         return;
@@ -89,7 +89,7 @@ async function buildPracticePanel() {
     const card = document.createElement("div");
     card.innerHTML = `
         <h3>Practice Hub</h3>
-        <p class="practice-card-sub">All Enrolled Curriculums Combined</p>
+        <p class="practice-card-sub">All Enrolled Courses Combined</p>
         <p class="practice-card-record">Highest Survival Record: ${maxSurvival}</p>
         <div class="practice-settings">
             <div class="practice-settings-title">Include question types</div>
@@ -129,7 +129,7 @@ async function buildDocsPanel() {
     content.innerHTML = "";
 
     if (!state.ud.enrolled.length) {
-        content.innerHTML = "<p class='hub-empty-text' style='margin-top:0;'>no curriculums active.</p>";
+        content.innerHTML = "<p class='hub-empty-text' style='margin-top:0;'>No Courses Active.</p>";
         return;
     }
 
@@ -237,7 +237,7 @@ export async function compileMasterTest() {
     const steps = buildQuizSteps(selected);
     startLesson({
         id: "master-test",
-        name: "Curriculum Master Test",
+        name: "Course Master Test",
         mode: "sequential", steps: steps
     });
 }

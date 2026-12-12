@@ -93,7 +93,7 @@ export function landingAudienceTabs() {
             const card = document.createElement("div");
             card.className = "public-course-card";
 
-            const lessonsNote = "Full curriculum";
+            const lessonsNote = "Full course";
             const diffBadge = entry.difficulty
                 ? `<span class="diff-badge ${entry.difficulty}">${entry.difficulty}</span>` : "";
 

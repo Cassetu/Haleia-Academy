@@ -111,7 +111,7 @@ export async function openCurriculumHome(entry) {
         const masterCard = document.createElement("div");
         masterCard.className = "course-home-card card-master";
         masterCard.innerHTML = `
-            <div class="course-home-title">Curriculum Test</div>
+            <div class="course-home-title">Course Test</div>
             <div class="course-home-meta course-home-meta-spaced">Full course exam</div>
         `;
         masterCard.addEventListener("click", async () => {
@@ -179,7 +179,7 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
             <div class="course-progress-fill progress-animator" data-target="${pct}%" style="width:0%"></div>
         </div>
         <div class="curriculum-prog-text">${pct}% complete</div>
-        <span class="syllabus-desc-link">Course Description</span>
+        <span class="syllabus-desc-link">Section Description</span>
     `;
     sidebarInfo.querySelector(".syllabus-desc-link").addEventListener("click", () => showCourseDescription(state.activeCD));
     sidebar.appendChild(sidebarInfo);
@@ -218,7 +218,7 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
     const testBtn = document.createElement("div");
     testBtn.className = "syllabus-section-btn syllabus-test-btn";
     testBtn.innerHTML = `
-        <div class="syllabus-section-title">Course Test</div>
+        <div class="syllabus-section-title">Section Test</div>
         <div class="syllabus-section-meta"><span>Full Exam</span><span>&#9658;</span></div>
     `;
     testBtn.onclick = compileMasterTest;

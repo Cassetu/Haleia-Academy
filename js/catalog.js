@@ -166,7 +166,7 @@ export async function renderExplorer() {
         card.innerHTML = `
             <div class="card-top-content">
                 <h3 class="card-title-clamp">${entry.title}</h3>
-                ${data.courses.length > 1 ? `<p class="card-bundle-tag">Bundle &bull; ${data.courses.length} courses</p>` : ""}
+                ${data.courses.length > 1 ? `<p class="card-bundle-tag">Bundle &bull; ${data.courses.length} sections</p>` : ""}
             </div>
             ${progressHtml}
         `;
@@ -228,7 +228,7 @@ export async function renderExplorer() {
 
 async function enrollInCourse(entry) {
     if (state.ud.enrolled.length >= 4) {
-        showError("You can only be enrolled in 4 curriculums at once. Please unenroll from an active curriculum to enroll in a new one.");
+        showError("You can only be enrolled in 4 courses at once. Please unenroll from an active course to enroll in a new one.");
         return;
     }
     state.ud.enrolled.push(entry.id);
