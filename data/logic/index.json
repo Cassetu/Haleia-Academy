@@ -1,11 +1,11 @@
 {
   "id": "logic",
   "title": "Logical Reasoning",
-  "courses": [
+  "sections": [
     {
       "id": "logic-101",
       "title": "Logic 101",
-      "sections": [
+      "subsections": [
         {
           "title": "Deductive vs. Inductive Arguments",
           "lessons": [
