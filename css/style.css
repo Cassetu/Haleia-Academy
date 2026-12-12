@@ -1141,8 +1141,8 @@ button:disabled {
     font-weight: 700;
     cursor: pointer;
 }
-.docs-course-group { margin-bottom: 32px; }
-.docs-course-title {
+.docs-section-group { margin-bottom: 32px; }
+.docs-section-title {
     font-size: 13px;
     font-weight: 900;
     letter-spacing: 2px;
@@ -1208,7 +1208,7 @@ button:disabled {
 .bundle-header:hover { background: #f0f0f0; }
 .bundle-header .bundle-arrow { font-size: 12px; color: var(--text-dim); }
 .bundle-lessons { border: 2px solid var(--border); border-top: none; margin-bottom: 12px; }
-.course-home-card {
+.section-home-card {
     background: var(--surface);
     border: 1px solid #dddddd;
     padding: 24px;
@@ -1218,23 +1218,23 @@ button:disabled {
     display: flex;
     flex-direction: column;
 }
-.course-home-card:hover {
+.section-home-card:hover {
     border-color: var(--accent);
 }
-.course-home-title {
+.section-home-title {
     font-size: 18px;
     font-weight: 900;
     letter-spacing: -0.5px;
     text-transform: uppercase;
     margin-bottom: 4px;
 }
-.course-home-pct {
+.section-home-pct {
     font-size: 13px;
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 2px;
 }
-.course-home-meta {
+.section-home-meta {
     font-size: 11px;
     font-family: monospace;
     color: var(--text-dim);
@@ -1369,7 +1369,7 @@ button:disabled {
     justify-content: space-between;
 }
 .syllabus-sidebar-info { padding-bottom:12px;border-bottom:1px solid #dddddd;}
-.syllabus-sidebar-course-title {
+.syllabus-sidebar-section-title {
     font-size:16px;
     font-weight:900;
     letter-spacing:-0.5px;
@@ -1637,9 +1637,9 @@ button:disabled {
 }
 .curriculum-header-actions { display: flex; gap: 10px;}
 .curriculum-action-btn { font-size:12px; padding:8px 16px;}
-.course-home-card.card-project {border-color: var(--accent);}
-.course-home-card.card-masters { border-color: var(--accent); box-shadow:none;}
-.course-home-meta-spaced { margin-top: 8px;}
+.section-home-card.card-project {border-color: var(--accent);}
+.section-home-card.card-masters { border-color: var(--accent); box-shadow:none;}
+.section-home-meta-spaced { margin-top: 8px;}
 .rating-dot-mastered {
     width:16px;
     height: 16px;

@@ -1,9 +1,9 @@
 import { playCorrect, playIncorrect } from "../utils/sound.js";
 import { initLineNumbers } from "../utils/lineNumbers.js";
 
-async function renderProject(lessonData, courseId, userData, saveField, onReturn) {
+async function renderProject(lessonData, sectionId, userData, saveField, onReturn) {
     const view = document.getElementById("view-lesson");
-    const saved = userData.projectProgress?.[courseId] || {};
+    const saved = userData.projectProgress?.[sectionId] || {};
     let code = saved.code || lessonData.initialCode || "";
     let completedSteps = saved.completedSteps || [];
     let activeStep = 0;
@@ -12,7 +12,7 @@ async function renderProject(lessonData, courseId, userData, saveField, onReturn
 
     async function persist() {
         if (!userData.projectProgress) userData.projectProgress = {};
-        userData.projectProgress[courseId] = {
+        userData.projectProgress[sectionId] = {
             code: document.getElementById("proj-editor")?.value || code,
             completedSteps
         };

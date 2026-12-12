@@ -1,7 +1,7 @@
 {
   "id": "test-lessons",
   "title": "Test Lessons",
-  "courses": [
+  "sections": [
     {
       "id": "test-course",
       "title": "Test Course",

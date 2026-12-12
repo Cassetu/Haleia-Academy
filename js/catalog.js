@@ -42,10 +42,10 @@ export async function getCourseProgress(entryId) {
     let earned = 0, total = 0;
 
     const collect = (data) => {
-        if (!data || !data.courses) return;
+        if (!data || !data.sections) return;
 
-        data.courses.forEach(courses => {
-            courses.subsections.forEach(sec => sec.lessons.forEach(l => {
+        data.sections.forEach(section => {
+            section.subsections.forEach(sec => sec.lessons.forEach(l => {
                 if (l.type === "project") return;
                 const id = l.id || (l.title || "").replace(/\s+/g, "-").toLowerCase();
                 const max = isBinaryLesson(l) ? 1 : 4;
@@ -64,7 +64,7 @@ export async function getCourseProgress(entryId) {
     return total === 0 ? 0 : Math.round((earned / total) * 100);
 }
 
-export function showCourseDescription(courseRef) {
+export function showSectionDescription(sectionRef) {
     const old = document.getElementById("descOverlay");
     if (old) old.remove();
     const overlay = document.createElement("div");
@@ -73,9 +73,9 @@ export function showCourseDescription(courseRef) {
 
     overlay.innerHTML = `
         <div class="details-modal">
-            <h2 class="details-title">${courseRef.title || courseRef.name} Description</h2>
+            <h2 class="details-title">${sectionRef.title || sectionRef.name} Description</h2>
             <div class="details-desc-box">
-                <span class="details-desc-text">${courseRef.description || "No description provided."}</span>
+                <span class="details-desc-text">${sectionRef.description || "No description provided."}</span>
             </div>
             <button id="closeDescBtn" class="details-close-btn">Close</button>
         </div>
@@ -166,7 +166,7 @@ export async function renderExplorer() {
         card.innerHTML = `
             <div class="card-top-content">
                 <h3 class="card-title-clamp">${entry.title}</h3>
-                ${data.courses.length > 1 ? `<p class="card-bundle-tag">Bundle &bull; ${data.courses.length} sections</p>` : ""}
+                ${data.sections.length > 1 ? `<p class="card-bundle-tag">Bundle &bull; ${data.sections.length} sections</p>` : ""}
             </div>
             ${progressHtml}
         `;
@@ -250,8 +250,8 @@ async function enrollInCourse(entry) {
 
 function getLessonPaths(data) {
     const paths = [];
-    data.courses.forEach(course => {
-        course.subsections.forEach(sec => sec.lessons.forEach(l => {
+    data.sections.forEach(section => {
+        section.subsections.forEach(sec => sec.lessons.forEach(l => {
             paths.push(l.path);
         }));
     });
