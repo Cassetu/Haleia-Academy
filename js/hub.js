@@ -148,8 +148,8 @@ async function buildDocsPanel() {
         const dataMap = await loadIndex(entry);
 
         dataMap.courses.forEach(course => {
-            course.sections.forEach(section => {
-                section.lessons.forEach(lesson => {
+            course.sections.forEach(subsection => {
+                subsection.lessons.forEach(lesson => {
                     if (lesson.type !== "document") return;
                     const id = lesson.id || lesson.title.replace(/\s+/g, "-").toLowerCase();
                     lesson.id = id;
@@ -158,12 +158,12 @@ async function buildDocsPanel() {
                     row.className = "docs-lesson-row";
                     row.innerHTML = `
                         <span class="docs-lesson-title">${lesson.title}</span>
-                        <span class="docs-lesson-meta">${section.title}</span>
+                        <span class="docs-lesson-meta">${subsection.title}</span>
                     `;
                     row.onclick = () => {
                         state.activeCD = course;
                         state.activeCD.id = course.id;
-                        startLesson(Object.assign({}, lesson, { questions: [] }), section);
+                        startLesson(Object.assign({}, lesson, { questions: [] }), subsection);
                     };
                     group.appendChild(row);
                 });

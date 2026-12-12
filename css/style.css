@@ -395,7 +395,7 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
     font-size: 36px;
     margin-bottom: 12px;
 }
-.syllabus-sections-grid {
+.syllabus-subsections-grid {
     padding:0px 20px;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -403,7 +403,7 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
     margin-top: 8px;
 }
 @media (max-width: 700px) {
-    .syllabus-sections-grid { grid-template-columns: 1fr; }
+    .syllabus-subsections-grid { grid-template-columns: 1fr; }
 }
 .sec-card {
     border: 3px solid var(--border);
@@ -1341,7 +1341,7 @@ button:disabled {
 .syllabus-sidebar{position:static;width:100%;min-width:100%;max-height:400px;}
 .syllabus-content-stage{min-height:400px;margin-left:0;}
 }
-.syllabus-section-btn {
+.syllabus-subsection-btn {
     padding:14px 16px;
     border: 1px solid #ddd;
     background:var(--surface);
@@ -1352,16 +1352,16 @@ button:disabled {
     box-shadow:none;
     transition:border-color 0.15s;
 }
-.syllabus-section-btn.active { background:var(--accent);border-color:var(--accent);}
+.syllabus-subsection-btn.active { background:var(--accent);border-color:var(--accent);}
 .syllabus-test-btn {border-color: var(--accent); }
-.syllabus-test-btn .syllabus-section-title { color: var(--accent);}
-.syllabus-section-title {
+.syllabus-test-btn .syllabus-subsection-title { color: var(--accent);}
+.syllabus-subsection-title {
     font-size:12px;
     font-weight:900;
     text-transform: uppercase;
     color: var(--text-main);
 }
-.syllabus-section-meta {
+.syllabus-subsection-meta {
     font-size:11px;
     color:var(--text-dim);
     font-family: monospace;
