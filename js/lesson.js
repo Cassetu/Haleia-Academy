@@ -199,7 +199,7 @@ export function showLessonEndScreen(finalScore, actionBtn) {
 }
 
 function isLessonLocked(lesson) {
-    if (!state.activeCD || !state.activeCD.sections) return false;
+    if (!state.activeCD || !state.activeCD.subsections) return false;
     const paced = getCoursePacedState(state.activeCD, state.activeCD.id);
     console.log("lock check:", lesson.id, "nextId:", paced.nextId, "lockedToday:", paced.lockedToday, "score:", state.ud.scores[lesson.id]);
     if (!paced.active) return false;

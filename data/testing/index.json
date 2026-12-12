@@ -5,7 +5,7 @@
     {
       "id": "test-course",
       "title": "Test Course",
-      "sections": [
+      "subsections": [
         {
           "title": "Section 1.0",
           "lessons": [
