@@ -3,7 +3,7 @@ import { state} from "./state.js";
 import { showError, showConfirmDialog} from "./ui.js";
 import { saveField} from "./userData.js";
 import {isBinaryLesson} from "./constants.js";
-import {openCurriculumHome} from "./syllabus.js";
+import {openCourseHome} from "./syllabus.js";
 import { updateActiveCountBadge } from "./nav.js";
 import {switchView} from "./router.js";
 
@@ -181,7 +181,7 @@ export async function renderExplorer() {
             const cont = document.createElement("button");
             cont.innerText = "Continue";
             cont.className = "card-btn-cont";
-            cont.onclick = () => openCurriculumHome(entry);
+            cont.onclick = () => openCourseHome(entry);
 
             const drop = document.createElement("button");
             drop.innerText = "Drop";

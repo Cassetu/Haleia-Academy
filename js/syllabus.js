@@ -22,9 +22,9 @@ function findProjectLesson(data) {
     return null;
 }
 
-export async function openCurriculumHome(entry) {
+export async function openCourseHome(entry) {
     history.pushState({}, "", `?view=curriculum-home&id=${entry.id}`);
-    state.activeCurriculumEntry = entry;
+    state.activeCourseEntry = entry;
     switchView("view-syllabus", entry.title);
     setActiveNavBtn(null);
     viewSyllabus.innerHTML = `<div class="view-loading-state">loading...</div>`;
@@ -37,11 +37,11 @@ export async function openCurriculumHome(entry) {
     const meta = document.createElement("div");
     meta.className = "syllabus-meta";
     meta.innerHTML = `
-        <h1>${entry.title}${data.sections.length > 1 ? ` <span class="curriculum-bundle-tag">Bundle</span>` : ""}</h1>
-        <div class="course-progress-wrapper curriculum-prog-wrap">
+        <h1>${entry.title}${data.sections.length > 1 ? ` <span class="course-bundle-tag">Bundle</span>` : ""}</h1>
+        <div class="course-progress-wrapper course-prog-wrap">
             <div class="course-progress-fill progress-animator" data-target="${pct}%" style="width:0%"></div>
         </div>
-        <div class="curriculum-prog-text">${pct}% complete</div>
+        <div class="course-prog-text">${pct}% complete</div>
     `;
     viewSyllabus.appendChild(meta);
 
@@ -131,7 +131,7 @@ export async function openCurriculumHome(entry) {
 }
 
 export async function openSyllabus(sectionId, dataArg, parentEntry) {
-    if (parentEntry) state.activeCurriculumEntry = parentEntry;
+    if (parentEntry) state.activeCourseEntry = parentEntry;
     history.pushState({}, "", `?view=syllabus&id=${sectionId}&parentId=${parentEntry?.id || ""}`);
     setActiveNavBtn(null);
     viewSyllabus.innerHTML = `<div class="view-loading-state">loading...</div>`;
@@ -160,13 +160,13 @@ export async function openSyllabus(sectionId, dataArg, parentEntry) {
     const returnBtn = document.createElement("button");
     returnBtn.id = "syllabus-return-btn";
     returnBtn.innerText = "← Return";
-    returnBtn.addEventListener("click", () => openCurriculumHome(parentEntry));
+    returnBtn.addEventListener("click", () => openCourseHome(parentEntry));
     sidebar.appendChild(returnBtn);
 
     if (projectLesson) {
         const topActions = document.createElement("div");
-        topActions.className = "curriculum-header-actions syllabus-top-actions";
-        topActions.innerHTML = `<button id="projects-btn" class="curriculum-action-btn">Projects</button>`;
+        topActions.className = "course-header-actions syllabus-top-actions";
+        topActions.innerHTML = `<button id="projects-btn" class="course-action-btn">Projects</button>`;
         topActions.querySelector("#projects-btn").addEventListener("click", () => openProject(projectLesson, parentEntry));
         sidebar.appendChild(topActions);
     }
@@ -178,7 +178,7 @@ export async function openSyllabus(sectionId, dataArg, parentEntry) {
         <div class="course-progress-wrapper">
             <div class="course-progress-fill progress-animator" data-target="${pct}%" style="width:0%"></div>
         </div>
-        <div class="curriculum-prog-text">${pct}% complete</div>
+        <div class="course-prog-text">${pct}% complete</div>
         <span class="syllabus-desc-link">Section Description</span>
     `;
     sidebarInfo.querySelector(".syllabus-desc-link").addEventListener("click", () => showSectionDescription(state.activeSectionData));
@@ -418,12 +418,12 @@ function openProject(projectLesson, entry) {
     backBtn.onclick = () => {
         backBtn.remove();
         document.body.classList.remove("lesson-active");
-        openSyllabus(state.activeSectionId, null, state.activeCurriculumEntry || entry);
+        openSyllabus(state.activeSectionId, null, state.activeCourseEntry || entry);
     };
 
     renderProject(projectLesson, entry.id, state.ud, saveField, () => {
         backBtn.remove();
         document.body.classList.remove("lesson-active");
-        openSyllabus(state.activeSectionId, null, state.activeCurriculumEntry || entry);
+        openSyllabus(state.activeSectionId, null, state.activeCourseEntry || entry);
     });
 }
