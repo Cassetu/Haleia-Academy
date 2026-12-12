@@ -1,74 +1,65 @@
-
-
 <h1 align="center"><img src="assets/img/brand/favicon.png" alt="favicon" width="34"> Haleia Academy - Learning with you in mind :) </h1>
 
-#### A free learning website with curriculums and courses on a wide variety of subjects.
-[![Work time](https://hackatime.hackclub.com/api/v1/badge/U0B7KLS4R9R/Cassetu/Novara?color=77BBA2)](https://hackatime-badge.hackclub.com)
+A free learning site with courses on a range of subjects, live at [novaraedu.org](https://novaraedu.org).
 
-![hero.png](assets/readme/hero.png)
+[![Work time](https://hackatime.hackclub.com/api/v1/badge/U0B7KLS4R9R/Cassetu/Haleia-Academy?color=77BBA2)](https://hackatime-badge.hackclub.com)
 
 ***
 
-## Table of Contents
-- [Website Usage](#website-usage)
+## Contents
+- [Using the site](#using-the-site)
+- [How courses are organized](#how-courses-are-organized)
 - [Features](#features)
-- [Tech Stack](#tech-stack)
-- [AI Usage Disclaimer](#ai-usage-disclaimer)
-- [Reporting Issues & Support](#reporting-issues--support)
+- [Where the content comes from](#where-the-content-comes-from)
+- [Tech stack](#tech-stack)
+- [Reporting issues and support](#reporting-issues-and-support)
 - [Contributing](#contributing)
 - [License](#license)
 
 ***
 
-## Website Usage
+## Using the site
 
-Simply go to [cassetu.github.io/Haleia-Academy](https://cassetu.github.io/Haleia-Academy) and start learning! Users will be asked to sign in with Google or use email verification to create an account. This is to allow users to save their progress and access it across devices. We do not use this information for any other purpose, Read the privacy policy or email me if you are worried.
+Open [novaraedu.org](https://novaraedu.org) and pick a course. You can do lessons as a guest, but a guest's progress is not saved to the server. To keep your progress and use it on other devices, sign in with Google or an emailed link. I only use your account to store that progress. The [privacy policy](https://novaraedu.org/html/privacy.html) has the details, and you can email me if you have questions.
 
-![sign-in.png](assets/readme/sign-in.png)
+Other pages: the [about page](https://novaraedu.org/html/about.html) and the [journal](https://novaraedu.org/html/journal.html), which is the changelog.
 
-Learning takes the form in curriculums that the user can enroll in. Each user is limited to a maximum of 3 enrolled curriculums at a time to encourage focus and prevent overwhelm. Each curriculum contains multiple courses, and each course contains multiple lessons. Users can track their progress through the curriculum and courses, and can also take quizzes to test their knowledge.
+## How courses are organized
 
-![Example Image](assets/readme/course.png)
-![Example Image](assets/readme/document.png)
- 
-View journal/changelog page: [https://novaraedu.org/html/journal.html](https://novaraedu.org/html/journal.html)
-
-Visit About page: [https://novaraedu.org/html/about.html](https://novaraedu.org/html/about.html)
-
-Privacy Policy: [https://novaraedu.org/html/privacy.html](https://novaraedu.org/html/privacy.html)
+A course has sections, a section has subsections, and a subsection has lessons. You can be enrolled in up to 4 courses at a time, so each one gets real attention. That limit may change. Every course and section shows your progress.
 
 ## Features
-*   **Focused Learning:** Enrollment is limited to a maximum of 3 curriculums at a time to encourage focus and prevent overwhelm. (subject to change)
-*   **Structured Content:** Curriculums contain courses, and courses contain lessons.
-*   **Paced Mode:** Toggleable setting to limit users to one lesson each day, and a test at the end of the week.
-*   **Progress Tracking:** Visual indicators to show completed lessons and remaining coursework.
 
-![Example Image](assets/readme/course.png)
+*   Lesson types: reading documents, multiple choice, card sorting, image labeling, step-by-step multiple choice, and math problems where you type the answer.
+*   Math is rendered with KaTeX.
+*   Guest mode, so you can try a course without an account.
+*   Paced mode, an optional setting that opens one lesson per course each day.
+*   Practice sessions, plus a test for each section and one for the whole course.
+*   Progress tracking for every lesson.
 
-## Tech Stack
-*   **Frontend:** HTML5, CSS3, JavaScript
-*   **Backend/Auth:** Firebase Auth / Google Sign-In
-*   **Hosting:** GitHub Pages
-*   **AI Content Generation:** Claude.ai (for course content generation, getting removed :D )
+## Where the content comes from
 
-## Reporting Issues & Support
-Create an issue on our [GitHub repository](https://github.com/Cassetu/haleia-academy/issues) or email us at **cassetunium@gmail.com** (Responses take 3-5 business days). Please include:
-*   A detailed description of the issue.
-*   Clear steps to reproduce the bug.
-*   Relevant screenshots or console error messages.
+I write every course by hand. No lesson is written by an AI. Each course lists its sources on its details page. Subject experts have not reviewed the courses yet, so mistakes are possible. If you find one, email me at **cassetunium@gmail.com** and I will fix it. Replies take 3 to 5 business days.
 
-## AI USAGE DISCLAIMER (WILL BE REMOVED FOR RELEASE)
+## Tech stack
 
-AI is used in the generation of our courses. I have not yet received assistance from subject-matter experts in developing our curricula.
+*   Frontend: HTML, CSS and JavaScript, no framework
+*   Sign-in: Firebase Authentication, with Google sign-in and email links
+*   Progress storage: Cloud Firestore
+*   Hosting: GitHub Pages
+*   Math: KaTeX, hosted in this repository
+*   Course pages: a GitHub Action generates a static page for each course in `course/`, so search engines can read them
 
-To maintain quality, the AI is guided by strict instructions designed to reduce low-quality content ("slop lessons") and encourage materials that engage students in critical thinking and active learning.
+## Reporting issues and support
 
-Despite these safeguards, mistakes and errors may still occur. If you find an issue, please report it to me by emailing: **cassetunium@gmail.com** (Responses take 3-5 business days).
-
-Thank you for helping Haleia Academy improve.
+Open an issue on the [GitHub repository](https://github.com/Cassetu/haleia-academy/issues) or email **cassetunium@gmail.com**. Replies take 3 to 5 business days. Please include:
+*   What went wrong
+*   The steps to reproduce it
+*   Screenshots or console errors, if you have them
 
 ## Contributing
-We currently aren't accepting contributions, but I appreciate your interest! If you have suggestions or feedback, please reach out to me at **cassetunium@gmail.com**
+
+I am not taking contributions right now. Suggestions and feedback are welcome at **cassetunium@gmail.com**.
 
 ## License
 
