@@ -48,7 +48,7 @@ export async function openCurriculumHome(entry) {
 
     if (data.courses.length > 1) {
         const grid = document.createElement("div");
-        grid.className = "syllabus-sections-grid";
+        grid.className = "syllabus-subsections-grid";
 
         for (const course of data.courses) {
             let e2 = 0, t2 = 0;
@@ -78,9 +78,9 @@ export async function openCurriculumHome(entry) {
         viewSyllabus.appendChild(grid);
     } else {
         const grid = document.createElement("div");
-        grid.className = "syllabus-sections-grid";
+        grid.className = "syllabus-subsections-grid";
 
-        const sectionCount = data.courses[0].sections.length;
+        const subsectionCount = data.courses[0].sections.length;
         const lessonCount = data.courses[0].sections.reduce((sum, s) => sum + s.lessons.filter(l => l.type !== "project").length, 0);
 
         const onlyCard = document.createElement("div");
@@ -91,7 +91,7 @@ export async function openCurriculumHome(entry) {
             <div class="course-progress-wrapper" style="margin-top:8px;">
                 <div class="course-progress-fill progress-animator" data-target="${pct}%" style="width:0%"></div>
             </div>
-            <div class="course-home-meta">${sectionCount} sections &bull; ${lessonCount} lessons</div>
+            <div class="course-home-meta">${subsectionCount} sections &bull; ${lessonCount} lessons</div>
         `;
         onlyCard.addEventListener("click", () => openSyllabus(data.courses[0].id, data, entry));
         grid.appendChild(onlyCard);
@@ -187,10 +187,10 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
     const contentStage = document.createElement("div");
     contentStage.className = "syllabus-content-stage";
 
-    let firstSectionBtn = null;
+    let firstSubsectionBtn = null;
 
-    state.activeCD.sections.forEach((section, index) => {
-        const lessons = section.lessons.filter(l => l.type !== "project");
+    state.activeCD.sections.forEach((subsection, index) => {
+        const lessons = subsection.lessons.filter(l => l.type !== "project");
         const totalLessons = lessons.length;
         let completed = 0;
         lessons.forEach(l => {
@@ -199,27 +199,27 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
         });
 
         const secBtn = document.createElement("div");
-        secBtn.className = "syllabus-section-btn";
+        secBtn.className = "syllabus-subsection-btn";
         secBtn.innerHTML = `
-            <div class="syllabus-section-title">${section.title}</div>
-            <div class="syllabus-section-meta"><span>${completed}/${totalLessons} lessons</span><span>&#9658;</span></div>
+            <div class="syllabus-subsection-title">${subsection.title}</div>
+            <div class="syllabus-subsection-meta"><span>${completed}/${totalLessons} lessons</span><span>&#9658;</span></div>
         `;
 
         secBtn.onclick = () => {
-            sidebar.querySelectorAll(".syllabus-section-btn").forEach(b => b.classList.remove("active"));
+            sidebar.querySelectorAll(".syllabus-subsection-btn").forEach(b => b.classList.remove("active"));
             secBtn.classList.add("active");
-            renderSectionLessons(section, state.activeCD, courseId, contentStage);
+            renderSubsectionLessons(subsection, state.activeCD, courseId, contentStage);
         };
 
-        if (index === 0) firstSectionBtn = secBtn;
+        if (index === 0) firstSubsectionBtn = secBtn;
         sidebar.appendChild(secBtn);
     });
 
     const testBtn = document.createElement("div");
-    testBtn.className = "syllabus-section-btn syllabus-test-btn";
+    testBtn.className = "syllabus-subsection-btn syllabus-test-btn";
     testBtn.innerHTML = `
-        <div class="syllabus-section-title">Section Test</div>
-        <div class="syllabus-section-meta"><span>Full Exam</span><span>&#9658;</span></div>
+        <div class="syllabus-subsection-title">Section Test</div>
+        <div class="syllabus-subsection-meta"><span>Full Exam</span><span>&#9658;</span></div>
     `;
     testBtn.onclick = compileMasterTest;
     sidebar.appendChild(testBtn);
@@ -229,7 +229,7 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
     viewSyllabus.appendChild(masterDetailContainer);
 
     if (state.activeCD.sections.length > 0) {
-        firstSectionBtn?.click();
+        firstSubsectionBtn?.click();
     }
 
     setTimeout(() => {
@@ -238,10 +238,10 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
     }, 50);
 }
 
-function renderSectionLessons(section, data, courseId, contentStage) {
+function renderSubsectionLessons(subsection, data, courseId, contentStage) {
     contentStage.innerHTML = "";
     const paced = getCoursePacedState(data, courseId);
-    const lessons = section.lessons.filter(l => l.type !== "project");
+    const lessons = subsection.lessons.filter(l => l.type !== "project");
     const totalLessons = lessons.length;
     let completed = 0;
     lessons.forEach(l => {
@@ -251,7 +251,7 @@ function renderSectionLessons(section, data, courseId, contentStage) {
 
     const header = document.createElement("div");
     header.className = "syllabus-stage-header";
-    header.innerHTML = `<h2>${section.title}</h2><p class="syllabus-stage-meta">${completed}/${totalLessons} lessons completed</p>`;
+    header.innerHTML = `<h2>${subsection.title}</h2><p class="syllabus-stage-meta">${completed}/${totalLessons} lessons completed</p>`;
     contentStage.appendChild(header);
 
     const listWrap = document.createElement("div");
@@ -352,7 +352,7 @@ function renderSectionLessons(section, data, courseId, contentStage) {
                 }
             }
 
-            startLesson(lesson, section);
+            startLesson(lesson, subsection);
         };
 
         listWrap.appendChild(row);

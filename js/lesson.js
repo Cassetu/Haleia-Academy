@@ -51,7 +51,7 @@ async function saveQuizResult(finalScore) {
     }
 }
 
-export async function startLesson(lesson, section) {
+export async function startLesson(lesson, subsection) {
     if (lesson.blocks || lesson.steps) {
         state.activeLessonData = lesson;
     } else {
@@ -62,7 +62,7 @@ export async function startLesson(lesson, section) {
     }
     console.log(lesson.path);
     //TODO: REMOVE LOG IF UNNEEDED
-    state.activeSection = section;
+    state.activeSubsection = subsection;
     state.activeBlockAnswers = {};
     state.lessonComplete = false;
 
@@ -120,7 +120,7 @@ export async function startLesson(lesson, section) {
     state.lessonSquares = document.createElement("div");
     state.lessonSquares.className = "lesson-squares";
     state.lessonBar.appendChild(state.lessonSquares);
-    if (section) {
+    if (subsection) {
         const sidebarDiv = document.createElement("div");
         sidebarDiv.className = "syllabus-sidebar";
         viewLesson.appendChild(sidebarDiv);
@@ -128,30 +128,30 @@ export async function startLesson(lesson, section) {
         header.className = "syllabus-sidebar-info";
         const headerTitle = document.createElement("div");
         headerTitle.className = "syllabus-sidebar-course-title";
-        headerTitle.textContent = section.title;
+        headerTitle.textContent = subsection.title;
         header.appendChild(headerTitle);
         sidebarDiv.appendChild(header);
-        state.activeSection.lessons.forEach(l => {
+        state.activeSubsection.lessons.forEach(l => {
             const row = document.createElement("div");
-            row.className = "syllabus-section-btn";
+            row.className = "syllabus-subsection-btn";
             if (l.id === lesson.id) row.classList.add("active");
             const title = document.createElement("div");
-            title.className = "syllabus-section-title";
+            title.className = "syllabus-subsection-title";
             title.textContent = l.title
             row.appendChild(title);
             const meta = document.createElement("div");
             meta.textContent = "\u25BA";
-            meta.className = "syllabus-section-meta";
+            meta.className = "syllabus-subsection-meta";
             meta.style.justifyContent = 'right';
             row.appendChild(meta);
             if (l.id !== lesson.id) {
                 row.onclick = () => {
                     if (isLessonLocked(l)) { showError("This lesson is locked in Paced Mode. Come back later!"); return; }
                     if (state.lessonComplete) {
-                        startLesson(l, state.activeSection);
+                        startLesson(l, state.activeSubsection);
                     } else {
                         showConfirmDialog("Leave this lesson? Progress will be lost.", () => {
-                            startLesson(l, state.activeSection);
+                            startLesson(l, state.activeSubsection);
                         });
                     }
                 };
@@ -248,14 +248,14 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
 
     if (finalScore.correct !== finalScore.total) {
         actionBtn.onclick = () => {
-            startLesson({ id: state.activeLessonData.id, path: state.activeLessonData.path, title: state.activeLessonData.name }, state.activeSection);
+            startLesson({ id: state.activeLessonData.id, path: state.activeLessonData.path, title: state.activeLessonData.name }, state.activeSubsection);
         };
     } else if (finalScore.correct === finalScore.total) {
         actionBtn.onclick = () => {
-            const currentIndex = state.activeSection.lessons.findIndex(l => l.id === state.activeLessonData.id);
-            const nextLesson = state.activeSection.lessons[currentIndex + 1];
+            const currentIndex = state.activeSubsection.lessons.findIndex(l => l.id === state.activeLessonData.id);
+            const nextLesson = state.activeSubsection.lessons[currentIndex + 1];
             if (nextLesson && !isLessonLocked(nextLesson)) {
-                startLesson(nextLesson, state.activeSection);
+                startLesson(nextLesson, state.activeSubsection);
             } else {
                 resetTopBarLayout();
                 openSyllabus(state.activeBundleCourseId, null, state.activeCurriculumEntry);

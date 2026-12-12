@@ -9,7 +9,7 @@ export const state = {
     activeBundleCourseId: null,
     activeCurriculumEntry: null,
     activeCourseRef: null,
-    activeSection: null,
+    activeSubsection: null,
     activeLessonStage: null,
     lessonComplete: false,
     lessonScrollArea: null,
