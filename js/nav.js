@@ -48,7 +48,7 @@ export async function populateActiveDropdown() {
     activeDropItems.innerHTML = "";
 
     if (!state.ud.enrolled.length) {
-        activeDropItems.innerHTML = `<div class="tb-dd-empty">No active curriculums.<br>Explore to enroll.</div>`;
+        activeDropItems.innerHTML = `<div class="tb-dd-empty">No active courses.<br>Explore to enroll.</div>`;
         return;
     }
 
