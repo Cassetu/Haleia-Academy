@@ -1,7 +1,7 @@
 import {$, viewExplorer,viewSyllabus,viewLesson,viewSettings, viewHub,navExplorer,navHub} from "./dom.js";
 import {state} from "./state.js";
 import {loadCatalog} from "./catalog.js";
-import {openCurriculumHome,openSyllabus} from "./syllabus.js";
+import {openCourseHome,openSyllabus} from "./syllabus.js";
 import {openHub} from "./hub.js";
 import {loadStats,landingAudienceTabs} from "./landing.js";
 
@@ -28,7 +28,7 @@ export async function routeFromURL() {
     const id = params.get("id");
     const tab = params.get("tab");
     const parentId = params.get("parentId");
-    const guestApp = ["explorer","syllabus","curriculum-home", "hub"].includes(view);
+    const guestApp = ["explorer","syllabus","course-home", "hub"].includes(view);
 
     if (!state.currentUser && !guestApp) {
         if (view === "courses") {
@@ -51,9 +51,9 @@ export async function routeFromURL() {
     if (view === "hub") {
         navHub.click();
         if (tab) openHub(tab);
-    } else if (view === "curriculum-home") {
+    } else if (view === "course-home") {
         const entry = state.catalogData.find(c => c.id === id);
-        if (entry) openCurriculumHome(entry);
+        if (entry) openCourseHome(entry);
         else navExplorer.click();
     } else if (view === "syllabus") {
         const parent = state.catalogData.find(c => c.id === parentId);

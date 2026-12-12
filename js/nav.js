@@ -3,7 +3,7 @@ import {state} from "./state.js";
 import {showConfirmDialog} from "./ui.js";
 import {saveField,makeBlankUd} from "./userData.js";
 import {loadCatalog,getCourseProgress,renderExplorer} from "./catalog.js";
-import {openCurriculumHome} from "./syllabus.js";
+import {openCourseHome} from "./syllabus.js";
 import {openHub} from "./hub.js";
 import {startOnboarding} from "./onboarding.js";
 import {switchView,routeFromURL} from "./router.js";
@@ -48,7 +48,7 @@ export async function populateActiveDropdown() {
     activeDropItems.innerHTML = "";
 
     if (!state.ud.enrolled.length) {
-        activeDropItems.innerHTML = `<div class="tb-dd-empty">No active curriculums.<br>Explore to enroll.</div>`;
+        activeDropItems.innerHTML = `<div class="tb-dd-empty">No active courses.<br>Explore to enroll.</div>`;
         return;
     }
 
@@ -72,7 +72,7 @@ export async function populateActiveDropdown() {
 
         item.addEventListener("click", () => {
             closeAllDropdowns();
-            openCurriculumHome(entry);
+            openCourseHome(entry);
         });
 
         activeDropItems.appendChild(item);

@@ -3,7 +3,7 @@ import { state } from "./state.js";
 import { pickRNatureImage, showConfirmDialog, showError } from "./ui.js";
 import { saveField } from "./userData.js";
 import { renderBlocks } from "./blocks.js";
-import {openSyllabus, getCoursePacedState } from "./syllabus.js";
+import {openSyllabus, getSectionPacedState } from "./syllabus.js";
 import {switchView, routeFromURL} from "./router.js";
 import {remReturnTo} from "./guest.js";
 
@@ -25,15 +25,15 @@ export async function saveLessonResult(finalScore) {
 }
 
 export async function markPacedCompletion() {
-    if (!state.ud.pacedMode?.active || !state.activeCD) return;
-    state.ud.pacedProgress[state.activeCD.id] = state.ud.pacedProgress[state.activeCD.id] || {};
-    state.ud.pacedProgress[state.activeCD.id].lastCompletedDate = new Date().toLocaleDateString("en-CA");
-    state.ud.pacedProgress[state.activeCD.id].absenceClearedToday = false;
+    if (!state.ud.pacedMode?.active || !state.activeSectionData) return;
+    state.ud.pacedProgress[state.activeSectionData.id] = state.ud.pacedProgress[state.activeSectionData.id] || {};
+    state.ud.pacedProgress[state.activeSectionData.id].lastCompletedDate = new Date().toLocaleDateString("en-CA");
+    state.ud.pacedProgress[state.activeSectionData.id].absenceClearedToday = false;
     await saveField("pacedProgress", state.ud.pacedProgress);
 }
 
 async function saveQuizResult(finalScore) {
-    const pid = state.activeCD?.id;
+    const pid = state.activeSectionData?.id;
     if (state.activeLessonData.isAbsenceReview && pid) {
         state.ud.pacedProgress[pid] = state.ud.pacedProgress[pid] || {};
         state.ud.pacedProgress[pid].absenceClearedToday = true;
@@ -51,7 +51,7 @@ async function saveQuizResult(finalScore) {
     }
 }
 
-export async function startLesson(lesson, section) {
+export async function startLesson(lesson, subsection) {
     if (lesson.blocks || lesson.steps) {
         state.activeLessonData = lesson;
     } else {
@@ -62,7 +62,7 @@ export async function startLesson(lesson, section) {
     }
     console.log(lesson.path);
     //TODO: REMOVE LOG IF UNNEEDED
-    state.activeSection = section;
+    state.activeSubsection = subsection;
     state.activeBlockAnswers = {};
     state.lessonComplete = false;
 
@@ -87,8 +87,8 @@ export async function startLesson(lesson, section) {
             e.stopPropagation();
             if (state.lessonComplete) {
                 resetTopBarLayout();
-                if (state.activeCourseRef) {
-                    openSyllabus(state.activeBundleCourseId, null, state.activeCurriculumEntry);
+                if (state.activeSectionRef) {
+                    openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
                 } else {
                     switchView("view-explorer");
                 }
@@ -96,8 +96,8 @@ export async function startLesson(lesson, section) {
                 showConfirmDialog("Return? Progress on this lesson will not be saved.", () => {
                     resetTopBarLayout();
 
-                    if (state.activeCourseRef) {
-                        openSyllabus(state.activeBundleCourseId, null, state.activeCurriculumEntry);
+                    if (state.activeSectionRef) {
+                        openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
                     } else {
                         switchView("view-explorer");
                     }
@@ -120,38 +120,38 @@ export async function startLesson(lesson, section) {
     state.lessonSquares = document.createElement("div");
     state.lessonSquares.className = "lesson-squares";
     state.lessonBar.appendChild(state.lessonSquares);
-    if (section) {
+    if (subsection) {
         const sidebarDiv = document.createElement("div");
         sidebarDiv.className = "syllabus-sidebar";
         viewLesson.appendChild(sidebarDiv);
         const header = document.createElement("div");
         header.className = "syllabus-sidebar-info";
         const headerTitle = document.createElement("div");
-        headerTitle.className = "syllabus-sidebar-course-title";
-        headerTitle.textContent = section.title;
+        headerTitle.className = "syllabus-sidebar-section-title";
+        headerTitle.textContent = subsection.title;
         header.appendChild(headerTitle);
         sidebarDiv.appendChild(header);
-        state.activeSection.lessons.forEach(l => {
+        state.activeSubsection.lessons.forEach(l => {
             const row = document.createElement("div");
-            row.className = "syllabus-section-btn";
+            row.className = "syllabus-subsection-btn";
             if (l.id === lesson.id) row.classList.add("active");
             const title = document.createElement("div");
-            title.className = "syllabus-section-title";
+            title.className = "syllabus-subsection-title";
             title.textContent = l.title
             row.appendChild(title);
             const meta = document.createElement("div");
             meta.textContent = "\u25BA";
-            meta.className = "syllabus-section-meta";
+            meta.className = "syllabus-subsection-meta";
             meta.style.justifyContent = 'right';
             row.appendChild(meta);
             if (l.id !== lesson.id) {
                 row.onclick = () => {
                     if (isLessonLocked(l)) { showError("This lesson is locked in Paced Mode. Come back later!"); return; }
                     if (state.lessonComplete) {
-                        startLesson(l, state.activeSection);
+                        startLesson(l, state.activeSubsection);
                     } else {
                         showConfirmDialog("Leave this lesson? Progress will be lost.", () => {
-                            startLesson(l, state.activeSection);
+                            startLesson(l, state.activeSubsection);
                         });
                     }
                 };
@@ -199,8 +199,8 @@ export function showLessonEndScreen(finalScore, actionBtn) {
 }
 
 function isLessonLocked(lesson) {
-    if (!state.activeCD || !state.activeCD.sections) return false;
-    const paced = getCoursePacedState(state.activeCD, state.activeCD.id);
+    if (!state.activeSectionData || !state.activeSectionData.subsections) return false;
+    const paced = getSectionPacedState(state.activeSectionData, state.activeSectionData.id);
     console.log("lock check:", lesson.id, "nextId:", paced.nextId, "lockedToday:", paced.lockedToday, "score:", state.ud.scores[lesson.id]);
     if (!paced.active) return false;
     const done = state.ud.scores[lesson.id] > 0 || state.ud.mastery[lesson.id];
@@ -227,8 +227,8 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
         const btn = document.createElement("button");
         btn.textContent = "Sign in to save (current progress will be carried over)";
         btn.onclick = () => {
-            const id = state.activeCurriculumEntry?.id;
-            remReturnTo(id ? `?view=curriculum-home&id=${id}` : "?view=explorer");
+            const id = state.activeCourseEntry?.id;
+            remReturnTo(id ? `?view=course-home&id=${id}` : "?view=explorer");
             history.pushState({}, "", "?view=signin");
             routeFromURL();
         };
@@ -239,7 +239,7 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
         actionBtn.textContent = "Done";
         actionBtn.onclick = () => {
             resetTopBarLayout();
-            if (state.activeCourseRef) openSyllabus(state.activeBundleCourseId, null, state.activeCurriculumEntry);
+            if (state.activeSectionRef) openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
             else navHub.click();
         };
         return;
@@ -248,17 +248,17 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
 
     if (finalScore.correct !== finalScore.total) {
         actionBtn.onclick = () => {
-            startLesson({ id: state.activeLessonData.id, path: state.activeLessonData.path, title: state.activeLessonData.name }, state.activeSection);
+            startLesson({ id: state.activeLessonData.id, path: state.activeLessonData.path, title: state.activeLessonData.name }, state.activeSubsection);
         };
     } else if (finalScore.correct === finalScore.total) {
         actionBtn.onclick = () => {
-            const currentIndex = state.activeSection.lessons.findIndex(l => l.id === state.activeLessonData.id);
-            const nextLesson = state.activeSection.lessons[currentIndex + 1];
+            const currentIndex = state.activeSubsection.lessons.findIndex(l => l.id === state.activeLessonData.id);
+            const nextLesson = state.activeSubsection.lessons[currentIndex + 1];
             if (nextLesson && !isLessonLocked(nextLesson)) {
-                startLesson(nextLesson, state.activeSection);
+                startLesson(nextLesson, state.activeSubsection);
             } else {
                 resetTopBarLayout();
-                openSyllabus(state.activeBundleCourseId, null, state.activeCurriculumEntry);
+                openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
             }
         };
     }

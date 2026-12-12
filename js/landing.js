@@ -14,11 +14,11 @@ export async function loadStats() {
     ]);
     const catalogRes = await fetch("data/catalog.json");
     const catalog = await catalogRes.json();
-    const curriculumCount = catalog.length;
+    const courseCount = catalog.length;
     $("stat-users").dataset.target = globalSnap.exists() ? globalSnap.data().userCount : 0;
     $("stat-weekly").dataset.target = weekSnap.exists() ? weekSnap.data().count : 0;
-    document.getElementById("stat-curriculums").dataset.target = curriculumCount;
-    animateStatsNum(document.getElementById("stat-curriculums"));
+    document.getElementById("stat-courses").dataset.target = courseCount;
+    animateStatsNum(document.getElementById("stat-courses"));
     animateStatsNum($("stat-users"));
     animateStatsNum($("stat-weekly"));
 }
@@ -93,12 +93,12 @@ export function landingAudienceTabs() {
             const card = document.createElement("div");
             card.className = "public-course-card";
 
-            const lessonsNote = "Full curriculum";
+            const lessonsNote = "Full course";
             const diffBadge = entry.difficulty
                 ? `<span class="diff-badge ${entry.difficulty}">${entry.difficulty}</span>` : "";
 
             card.innerHTML = `
-                <h3><a href="/curriculum/${entry.id}/" class="public-card-title-link">${entry.title}</a> ${diffBadge}</h3>
+                <h3><a href="/course/${entry.id}/" class="public-card-title-link">${entry.title}</a> ${diffBadge}</h3>
                 <span class="public-card-meta">${lessonsNote} &bull; ${entry.category}</span>
                 <p>${entry.description}</p>
                 <div class="public-card-footer">
@@ -107,7 +107,7 @@ export function landingAudienceTabs() {
             `;
 
             card.querySelector(".public-signin-trigger").addEventListener("click", () => {
-                history.pushState({}, "","?view=curriculum-home&id=" + entry.id);
+                history.pushState({}, "","?view=course-home&id=" + entry.id);
                 routeFromURL();
             });
 

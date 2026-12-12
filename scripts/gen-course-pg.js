@@ -2,12 +2,12 @@ import fs from "fs";
 
 const catalogData = JSON.parse(fs.readFileSync("data/catalog.json", "utf-8"));
 
-if (!fs.existsSync("curriculum")) {
-    fs.mkdirSync("curriculum");
+if (!fs.existsSync("course")) {
+    fs.mkdirSync("course");
 }
 
 catalogData.forEach(entry => {
-    const folderPath = `curriculum/${entry.id}`;
+    const folderPath = `course/${entry.id}`;
     if (!fs.existsSync(folderPath)) {
         fs.mkdirSync(folderPath);
     }
@@ -21,15 +21,15 @@ catalogData.forEach(entry => {
             <meta name="description" content="${entry.description}">
             <meta property="og:title" content="${entry.title}">
             <meta property="og:description" content="${entry.description}">
-            <meta property="og:url" content="https://novaraedu.org/curriculum/${entry.id}/">
-            <link rel="canonical" href="https://novaraedu.org/curriculum/${entry.id}/">
+            <meta property="og:url" content="https://novaraedu.org/course/${entry.id}/">
+            <link rel="canonical" href="https://novaraedu.org/course/${entry.id}/">
             <link rel="stylesheet" href="/css/style.css">
             <link rel="stylesheet" href="/css/landing.css">
         </head>
         <body>
             <h1>${entry.title}</h1>
             <p>${entry.description}</p>
-            <a href="/index.html?view=curriculum-home&id=${entry.id}">Start this curriculum</a>
+            <a href="/index.html?view=course-home&id=${entry.id}">Start this course</a>
         </body>
         </html>
     `;
@@ -43,11 +43,11 @@ const staticUrls = [
     "https://novaraedu.org/html/privacy.html"
 ];
 
-const curriculumUrls = catalogData.map(entry =>
-    `https://novaraedu.org/curriculum/${entry.id}/`
+const courseUrls = catalogData.map(entry =>
+    `https://novaraedu.org/course/${entry.id}/`
 );
 
-const allUrls = [...staticUrls, ...curriculumUrls];
+const allUrls = [...staticUrls, ...courseUrls];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls.map(url => `  <url>\n    <loc>${url}</loc>\n  </url>`).join("\n")}

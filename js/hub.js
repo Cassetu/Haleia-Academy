@@ -6,11 +6,11 @@ import { shuffleArray } from "./utils/parse.js";
 import { startLesson } from "./lesson.js";
 import { loadIndex } from "./catalog.js";
 
-export async function generateModuleExam(courseId, data) {
+export async function generateModuleExam(sectionId, data) {
     const allQ = await collectQuestions(data, getDefaultPracticeSettings());
     if (allQ.length === 0) return null;
     const steps = buildQuizSteps(shuffleArray(allQ).slice(0, 10));
-    return { id: `module-exam-${courseId}`, name: "Weekly Module Exam", isModuleExam: true, mode: "sequential", steps: steps };
+    return { id: `module-exam-${sectionId}`, name: "Weekly Module Exam", isModuleExam: true, mode: "sequential", steps: steps };
 }
 
 function getDefaultPracticeSettings() {
@@ -41,7 +41,7 @@ async function buildPracticePanel() {
         content.innerHTML = `
             <div class="hub-empty-state">
                 <img src="assets/abstract/abstract2.svg" alt="abstract empty" width="25%" height="25%">
-                <p class="hub-empty-text">No Curriculums Active.</p>
+                <p class="hub-empty-text">No Courses Active.</p>
             </div>
         `;
         return;
@@ -89,7 +89,7 @@ async function buildPracticePanel() {
     const card = document.createElement("div");
     card.innerHTML = `
         <h3>Practice Hub</h3>
-        <p class="practice-card-sub">All Enrolled Curriculums Combined</p>
+        <p class="practice-card-sub">All Enrolled Courses Combined</p>
         <p class="practice-card-record">Highest Survival Record: ${maxSurvival}</p>
         <div class="practice-settings">
             <div class="practice-settings-title">Include question types</div>
@@ -129,7 +129,7 @@ async function buildDocsPanel() {
     content.innerHTML = "";
 
     if (!state.ud.enrolled.length) {
-        content.innerHTML = "<p class='hub-empty-text' style='margin-top:0;'>no curriculums active.</p>";
+        content.innerHTML = "<p class='hub-empty-text' style='margin-top:0;'>No Courses Active.</p>";
         return;
     }
 
@@ -138,18 +138,18 @@ async function buildDocsPanel() {
         if (!entry) continue;
 
         const group = document.createElement("div");
-        group.className = "docs-course-group";
+        group.className = "docs-section-group";
 
         const titleEl = document.createElement("div");
-        titleEl.className = "docs-course-title";
+        titleEl.className = "docs-section-title";
         titleEl.textContent = entry.title;
         group.appendChild(titleEl);
 
         const dataMap = await loadIndex(entry);
 
-        dataMap.courses.forEach(course => {
-            course.sections.forEach(section => {
-                section.lessons.forEach(lesson => {
+        dataMap.sections.forEach(section => {
+            section.subsections.forEach(subsection => {
+                subsection.lessons.forEach(lesson => {
                     if (lesson.type !== "document") return;
                     const id = lesson.id || lesson.title.replace(/\s+/g, "-").toLowerCase();
                     lesson.id = id;
@@ -158,12 +158,12 @@ async function buildDocsPanel() {
                     row.className = "docs-lesson-row";
                     row.innerHTML = `
                         <span class="docs-lesson-title">${lesson.title}</span>
-                        <span class="docs-lesson-meta">${section.title}</span>
+                        <span class="docs-lesson-meta">${subsection.title}</span>
                     `;
                     row.onclick = () => {
-                        state.activeCD = course;
-                        state.activeCD.id = course.id;
-                        startLesson(Object.assign({}, lesson, { questions: [] }), section);
+                        state.activeSectionData = section;
+                        state.activeSectionData.id = section.id;
+                        startLesson(Object.assign({}, lesson, { questions: [] }), subsection);
                     };
                     group.appendChild(row);
                 });
@@ -178,7 +178,7 @@ export async function collectQuestions(data, settings) {
     const out = [];
     const completedLessons = [];
 
-    data.sections.forEach(sec => sec.lessons.forEach(l => {
+    data.subsections.forEach(sec => sec.lessons.forEach(l => {
         if (l.type === "project") return;
         const id = l.id || l.title.replace(/\s+/g, "-").toLowerCase();
         const isCompleted = (state.ud.scores[id] > 0) || state.ud.mastery[id];
@@ -191,7 +191,6 @@ export async function collectQuestions(data, settings) {
         const content = fetchedContents[i];
         const allBlocks = content.steps ? content.steps.flatMap(s => s.blocks) : (content.blocks || []);
         allBlocks.forEach(block => {
-            if(block.type !== "multipleChoice") return;
             if (block.type !== "multipleChoice" && block.type !== "mathProblem") return;
             out.push({
                 block: block,
@@ -206,10 +205,10 @@ export async function collectQuestions(data, settings) {
 async function getAllQuestionsForEntry(entry, settings) {
     const data = await loadIndex(entry);
     const all = [];
-    for (const course of data.courses) {
-        const questions = await collectQuestions(course, settings);
+    for (const section of data.sections) {
+        const questions = await collectQuestions(section, settings);
         questions.forEach(q => {
-            q._courseId = course.id;
+            q._sectionId = section.id;
             all.push(q);
         });
     };
@@ -228,8 +227,8 @@ export function buildQuizSteps(entries) {
 }
 
 export async function compileMasterTest() {
-    if (!state.activeCD) return;
-    const all = await collectQuestions(state.activeCD, getDefaultPracticeSettings());
+    if (!state.activeSectionData) return;
+    const all = await collectQuestions(state.activeSectionData, getDefaultPracticeSettings());
     if (!all.length) {
         showError("No Questions Available!");
         return;
@@ -238,7 +237,7 @@ export async function compileMasterTest() {
     const steps = buildQuizSteps(selected);
     startLesson({
         id: "master-test",
-        name: "Curriculum Master Test",
+        name: "Course Master Test",
         mode: "sequential", steps: steps
     });
 }
@@ -276,8 +275,8 @@ async function compileStandardPractice() {
 
     const sessionLen = Math.min(allEnrolled.length, Math.max(3, weakCount >= 8 ? 20 : weakCount >= 4 ? 15 : 10));
 
-    state.activeCD = { id: "global" };
-    state.activeCourseRef = null;
+    state.activeSectionData = { id: "global" };
+    state.activeSectionRef = null;
 
     const steps = buildQuizSteps(allEnrolled.slice(0, sessionLen));
     startLesson({ id: "practice-standard", name: "Standard Practice", mode: "sequential", steps: steps });
@@ -299,8 +298,8 @@ async function compileSurvivalPractice() {
         return;
     }
 
-    state.activeCD = { id: "global" };
-    state.activeCourseRef = null;
+    state.activeSectionData = { id: "global" };
+    state.activeSectionRef = null;
 
     const steps = buildQuizSteps(allEnrolled);
     startLesson({ id: "practice-survival", name: "Survival", mode: "sequential", steps: steps });
