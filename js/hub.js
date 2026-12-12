@@ -148,7 +148,7 @@ async function buildDocsPanel() {
         const dataMap = await loadIndex(entry);
 
         dataMap.courses.forEach(course => {
-            course.sections.forEach(subsection => {
+            course.subsections.forEach(subsection => {
                 subsection.lessons.forEach(lesson => {
                     if (lesson.type !== "document") return;
                     const id = lesson.id || lesson.title.replace(/\s+/g, "-").toLowerCase();
@@ -178,7 +178,7 @@ export async function collectQuestions(data, settings) {
     const out = [];
     const completedLessons = [];
 
-    data.sections.forEach(sec => sec.lessons.forEach(l => {
+    data.subsections.forEach(sec => sec.lessons.forEach(l => {
         if (l.type === "project") return;
         const id = l.id || l.title.replace(/\s+/g, "-").toLowerCase();
         const isCompleted = (state.ud.scores[id] > 0) || state.ud.mastery[id];

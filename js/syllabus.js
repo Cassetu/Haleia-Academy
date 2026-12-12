@@ -13,7 +13,7 @@ import {switchView} from "./router.js";
 
 function findProjectLesson(data) {
     for (const course of data.courses) {
-        for (const sec of course.sections) {
+        for (const sec of course.subsections) {
             for (const l of sec.lessons) {
                 if (l.type === "project") return l;
             }
@@ -52,7 +52,7 @@ export async function openCurriculumHome(entry) {
 
         for (const course of data.courses) {
             let e2 = 0, t2 = 0;
-            course.sections.forEach(sec => sec.lessons.forEach(l => {
+            course.subsections.forEach(sec => sec.lessons.forEach(l => {
                 if (l.type === "project") return;
                 const id = l.id || l.title.replace(/\s+/g, "-").toLowerCase();
                 const max = isBinaryLesson(l) ? 1 : 4;
@@ -69,7 +69,7 @@ export async function openCurriculumHome(entry) {
                 <div class="course-progress-wrapper" style="margin-top:8px;">
                     <div class="course-progress-fill progress-animator" data-target="${cPct}%" style="width:0%"></div>
                 </div>
-                <div class="course-home-meta">${course.sections.length} sections</div>
+                <div class="course-home-meta">${course.subsections.length} subsections</div>
             `;
             courseCard.addEventListener("click", () => openSyllabus(course.id, data, entry));
             grid.appendChild(courseCard);
@@ -80,8 +80,8 @@ export async function openCurriculumHome(entry) {
         const grid = document.createElement("div");
         grid.className = "syllabus-subsections-grid";
 
-        const subsectionCount = data.courses[0].sections.length;
-        const lessonCount = data.courses[0].sections.reduce((sum, s) => sum + s.lessons.filter(l => l.type !== "project").length, 0);
+        const subsectionCount = data.courses[0].subsections.length;
+        const lessonCount = data.courses[0].subsections.reduce((sum, s) => sum + s.lessons.filter(l => l.type !== "project").length, 0);
 
         const onlyCard = document.createElement("div");
         onlyCard.className = "course-home-card";
@@ -91,7 +91,7 @@ export async function openCurriculumHome(entry) {
             <div class="course-progress-wrapper" style="margin-top:8px;">
                 <div class="course-progress-fill progress-animator" data-target="${pct}%" style="width:0%"></div>
             </div>
-            <div class="course-home-meta">${subsectionCount} sections &bull; ${lessonCount} lessons</div>
+            <div class="course-home-meta">${subsectionCount} subsections &bull; ${lessonCount} lessons</div>
         `;
         onlyCard.addEventListener("click", () => openSyllabus(data.courses[0].id, data, entry));
         grid.appendChild(onlyCard);
@@ -189,7 +189,7 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
 
     let firstSubsectionBtn = null;
 
-    state.activeCD.sections.forEach((subsection, index) => {
+    state.activeCD.subsections.forEach((subsection, index) => {
         const lessons = subsection.lessons.filter(l => l.type !== "project");
         const totalLessons = lessons.length;
         let completed = 0;
@@ -228,7 +228,7 @@ export async function openSyllabus(courseId, dataArg, parentEntry) {
     masterDetailContainer.appendChild(contentStage);
     viewSyllabus.appendChild(masterDetailContainer);
 
-    if (state.activeCD.sections.length > 0) {
+    if (state.activeCD.subsections.length > 0) {
         firstSubsectionBtn?.click();
     }
 
@@ -319,7 +319,7 @@ function renderSubsectionLessons(subsection, data, courseId, contentStage) {
 
             let completedCount = 0;
             let targetIsCheckpoint = false;
-            data.sections.forEach(s => s.lessons.forEach(l => {
+            data.subsections.forEach(s => s.lessons.forEach(l => {
                 if (l.type === "project") return;
                 const lid = l.id || (l.title || "").replace(/\s+/g, "-").toLowerCase();
                 const done = (state.ud.scores[lid] > 0) || state.ud.mastery[lid];
@@ -366,7 +366,7 @@ export function getCoursePacedState(data, courseId) {
     }
     let nextId = null;
     let found = false;
-    data.sections.forEach(s => s.lessons.forEach(l => {
+    data.subsections.forEach(s => s.lessons.forEach(l => {
         if (l.type === "project") return;
         const id = l.id || (l.title || "").replace(/\s+/g, "-").toLowerCase();
         if (!found && !(state.ud.scores[id] > 0) && !state.ud.mastery[id]) {

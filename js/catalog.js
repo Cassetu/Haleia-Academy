@@ -45,7 +45,7 @@ export async function getCourseProgress(entryId) {
         if (!data || !data.courses) return;
 
         data.courses.forEach(courses => {
-            courses.sections.forEach(sec => sec.lessons.forEach(l => {
+            courses.subsections.forEach(sec => sec.lessons.forEach(l => {
                 if (l.type === "project") return;
                 const id = l.id || (l.title || "").replace(/\s+/g, "-").toLowerCase();
                 const max = isBinaryLesson(l) ? 1 : 4;
@@ -251,7 +251,7 @@ async function enrollInCourse(entry) {
 function getLessonPaths(data) {
     const paths = [];
     data.courses.forEach(course => {
-        course.sections.forEach(sec => sec.lessons.forEach(l => {
+        course.subsections.forEach(sec => sec.lessons.forEach(l => {
             paths.push(l.path);
         }));
     });
