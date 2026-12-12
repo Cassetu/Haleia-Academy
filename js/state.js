@@ -7,7 +7,7 @@ export const state = {
     activeMath: {},
     activeLessonData: null,
     activeSectionId: null,
-    activeCurriculumEntry: null,
+    activeCourseEntry: null,
     activeSectionRef: null,
     activeSubsection: null,
     activeLessonStage: null,

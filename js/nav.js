@@ -3,7 +3,7 @@ import {state} from "./state.js";
 import {showConfirmDialog} from "./ui.js";
 import {saveField,makeBlankUd} from "./userData.js";
 import {loadCatalog,getCourseProgress,renderExplorer} from "./catalog.js";
-import {openCurriculumHome} from "./syllabus.js";
+import {openCourseHome} from "./syllabus.js";
 import {openHub} from "./hub.js";
 import {startOnboarding} from "./onboarding.js";
 import {switchView,routeFromURL} from "./router.js";
@@ -72,7 +72,7 @@ export async function populateActiveDropdown() {
 
         item.addEventListener("click", () => {
             closeAllDropdowns();
-            openCurriculumHome(entry);
+            openCourseHome(entry);
         });
 
         activeDropItems.appendChild(item);

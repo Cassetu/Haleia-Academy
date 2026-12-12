@@ -705,11 +705,11 @@ button:disabled {
 .danger-btn:hover:not(:disabled) { background-color: #ff4444; color: #ffffff; }
 .blue-btn { color: #77BBA2; border-color: var(--border); }
 .blue-btn:hover:not(:disabled) { background-color: #77BBA2; color: #ffffff; }
-.card-btn-group button, .curriculum-action-btn, .practice-btn-group button, #request-wipe-btn, #execute-wipe-btn {
+.card-btn-group button, .course-action-btn, .practice-btn-group button, #request-wipe-btn, #execute-wipe-btn {
     border-width: 1px;
     box-shadow: none;
 }
-.card-btn-group button:active, .curriculum-action-btn:active, .practice-btn-group button:active, #request-wipe-btn:active, #execute-wipe-btn:active {
+.card-btn-group button:active, .course-action-btn:active, .practice-btn-group button:active, #request-wipe-btn:active, #execute-wipe-btn:active {
     transform: none !important;
 }
 .lesson-footer {
@@ -1626,17 +1626,17 @@ button:disabled {
 }
 .avatar-disabled { pointer-events: none !important; cursor: default !important; opacity: 0.5;}
 .tb-dd-course-item { flex-direction: column; align-items: flex-start;gap:6px;}
-.curriculum-bundle-tag { font-size: 12px; opacity: 0.5; letter-spacing: 1px;}
-.curriculum-prog-wrap { margin-top: 16px;}
-.curriculum-prog-text {
+.course-bundle-tag { font-size: 12px; opacity: 0.5; letter-spacing: 1px;}
+.course-prog-wrap { margin-top: 16px;}
+.course-prog-text {
     font-size: 12px;
     color: var(--accent);
     font-weight:700;
     text-align:right;
     margin-top:4px;
 }
-.curriculum-header-actions { display: flex; gap: 10px;}
-.curriculum-action-btn { font-size:12px; padding:8px 16px;}
+.course-header-actions { display: flex; gap: 10px;}
+.course-action-btn { font-size:12px; padding:8px 16px;}
 .section-home-card.card-project {border-color: var(--accent);}
 .section-home-card.card-masters { border-color: var(--accent); box-shadow:none;}
 .section-home-meta-spaced { margin-top: 8px;}

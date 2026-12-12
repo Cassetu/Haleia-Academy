@@ -88,7 +88,7 @@ export async function startLesson(lesson, subsection) {
             if (state.lessonComplete) {
                 resetTopBarLayout();
                 if (state.activeSectionRef) {
-                    openSyllabus(state.activeSectionId, null, state.activeCurriculumEntry);
+                    openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
                 } else {
                     switchView("view-explorer");
                 }
@@ -97,7 +97,7 @@ export async function startLesson(lesson, subsection) {
                     resetTopBarLayout();
 
                     if (state.activeSectionRef) {
-                        openSyllabus(state.activeSectionId, null, state.activeCurriculumEntry);
+                        openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
                     } else {
                         switchView("view-explorer");
                     }
@@ -227,7 +227,7 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
         const btn = document.createElement("button");
         btn.textContent = "Sign in to save (current progress will be carried over)";
         btn.onclick = () => {
-            const id = state.activeCurriculumEntry?.id;
+            const id = state.activeCourseEntry?.id;
             remReturnTo(id ? `?view=curriculum-home&id=${id}` : "?view=explorer");
             history.pushState({}, "", "?view=signin");
             routeFromURL();
@@ -239,7 +239,7 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
         actionBtn.textContent = "Done";
         actionBtn.onclick = () => {
             resetTopBarLayout();
-            if (state.activeSectionRef) openSyllabus(state.activeSectionId, null, state.activeCurriculumEntry);
+            if (state.activeSectionRef) openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
             else navHub.click();
         };
         return;
@@ -258,7 +258,7 @@ function renderEndScreenContent(finalScore, nature, actionBtn) {
                 startLesson(nextLesson, state.activeSubsection);
             } else {
                 resetTopBarLayout();
-                openSyllabus(state.activeSectionId, null, state.activeCurriculumEntry);
+                openSyllabus(state.activeSectionId, null, state.activeCourseEntry);
             }
         };
     }
