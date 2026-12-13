@@ -23,6 +23,7 @@ function init() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -18;
+    comp.ratio.value = 4;
     comp.attack.value = .003;
     comp.release.value = .15;
     master = ctx.createGain();
@@ -33,7 +34,7 @@ function init() {
     const ir = ctx.createBuffer(2, rl, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
         const d = ir.getChannelData(c);
-        for (let i = 0; i < rl; i++) d[i] = (Math,random() * 2 - 1) * Math.pow(1 - i / rl, 3.2);
+        for (let i = 0; i < rl; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rl, 3.2);
     }
     rv = ctx.createConvolver();
     rv.buffer = ir;
@@ -132,7 +133,7 @@ function playClick() {
     if (!ready()) return;
     const t = ctx.currentTime, l = S.click * .6;
     tick(t, l * .7);
-    hit(S.root + 14, t, { gain: 1 * .5, durMul: .22, wet: .4 });
+    hit(S.root + 14, t, { gain: l * .5, durMul: .22, wet: .4 });
 }
 
 function playRight() {
