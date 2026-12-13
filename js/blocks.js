@@ -4,6 +4,7 @@ import { markPacedCompletion, renderStep, renderStepSquares, saveLessonResult, s
 import { renderRich } from "./math/rich.js";
 import { checkAnswer } from "./math/check.js";
 import { renderMathProblemBlock, revealMath, showMathError } from "./math/mathBlock.js";
+import { playRight, playWrong} from "./sfx.js"
 
 export function renderBlocks(blocks) {
     blocks.forEach(block => {
@@ -218,6 +219,8 @@ function renderSubmitBlock(block) {
                 state.lessonScrollArea.appendChild(feedback);
             });
             state.stepResults[state.activeStepIndex] = { allCorrect, correct:correctCount, total: block.targets.length};
+            if (allCorrect) playRight();
+            else playWrong();
             renderStepSquares();
             finalScore = { correct: correctCount, total: block.targets.length };
         }
