@@ -7,6 +7,7 @@ import {openCourseHome} from "./syllabus.js";
 import {openHub} from "./hub.js";
 import {startOnboarding} from "./onboarding.js";
 import {switchView,routeFromURL} from "./router.js";
+import {isSoundOn,setSoundOn,playClick} from "./sfx.js";
 
 navToolsBtn.addEventListener("click", e => {
     e.stopPropagation();
@@ -114,9 +115,15 @@ navSettings?.addEventListener("click", e => {
     e.stopPropagation();
     closeAllDropdowns();
     if ($("settings-paced-mode")) $("settings-paced-mode").checked = state.ud.pacedMode.active;
+    if ($("settings-sound")) $("settings-sound").checked = isSoundOn();
     switchView("view-settings");
     setActiveNavBtn(null);
 });
+
+$("settings-sound")?.addEventListener("change", e => {
+    setSoundOn(e.target.checked);
+    if (e.target.checked) playClick();
+})
 
 $('settings-paced-mode')?.addEventListener("change", async e => {
     state.ud.pacedMode = state.ud.pacedMode || {};
