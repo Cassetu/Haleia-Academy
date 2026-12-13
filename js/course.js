@@ -13,6 +13,6 @@ import {playClick} from "./sfx.js";
 document.addEventListener("click", e => {
     const el = e.target.closest("button, .tb-dd-item");
     if (!el || el.disabled) return;
-    if (el.classList.contains("lesson-bar-action-btn") && el.textContent === "Submit")
+    if (el.classList.contains("lesson-bar-action-btn") && el.textContent === "Submit") return;
     playClick();
 })
