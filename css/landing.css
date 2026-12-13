@@ -1,9 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap');
-
 #view-about {
     background-color: var(--bg);
     color: var(--text-main);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -17,7 +15,7 @@
 #view-landing {
     background-color: var(--bg);
     color: var(--text-main);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -133,7 +131,7 @@
 .landing-btn-primary, .landing-btn-secondary {
     width: 100%;
     text-align: left;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size: 14px;
     font-weight: 700;
     padding: 14px 18px;
@@ -166,7 +164,7 @@
 #view-public-courses {
     background-color: var(--bg);
     color: var(--text-main);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     min-height: 100vh;
 }
 
@@ -183,7 +181,7 @@
 #view-auth {
     background-color: var(--bg);
     color:var(--text-main);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     min-height:100vh;
 }
 
@@ -217,7 +215,7 @@
 .auth-google-btn {
     width:100%;
     padding:14px;
-    font-family:'Space Grotesk', system-ui, sans-serif;
+    font-family:var(--font);
     font-size:14px;
     font-weight:700;
     background-color:var(--surface);
@@ -264,7 +262,7 @@
 .auth-magic-btn {
     width:100%;
     padding:12px;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size:14px;
     font-weight:700;
     background-color: var(--void);
@@ -387,7 +385,7 @@
     font-weight: 900;
     letter-spacing: -1px;
     line-height: 1;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
 }
 .landing-stat-label {
     font-family: monospace;

@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap');
+@import url("fonts.css");
+@import url("tokens.css");
 :root {
     --void: #0a0a0a;
     --surface: #ffffff;
@@ -13,7 +14,7 @@
 body, .app {
     background-color: var(--bg);
     color: var(--text-main);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     margin: 0;
 }
 h1, h2, h3 {
@@ -74,7 +75,7 @@ h1, h2, h3 {
     border: none;
     box-shadow: none;
     color: var(--text-dim);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -571,7 +572,7 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
     border: 3px solid var(--border);
     color: var(--text-main);
     cursor: pointer;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-weight: 700;
     font-size: 16px;
     text-align: left;
@@ -670,7 +671,7 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
     box-shadow: 6px 6px 0px rgba(0,0,0,0.05);
 }
 button {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     text-transform: uppercase;
     font-weight: 900;
     letter-spacing: 1px;
@@ -901,7 +902,7 @@ button:disabled {
     background: rgba(255,255,255,0.08);
     color: rgba(255,255,255,0.6);
     border: 1px solid rgba(255,255,255,0.15);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size: 11px;
     font-weight: 700;
     padding: 4px 10px;
@@ -919,7 +920,7 @@ button:disabled {
 .proj-tab.proj-tab-active.proj-tab-done { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .proj-topbar-actions { display: flex; gap: 6px; }
 .proj-action-btn {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 1px;
@@ -1070,7 +1071,7 @@ button:disabled {
     background: transparent;
     border: 1px solid #dddddd;
     color: var(--text-dim);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -1084,7 +1085,7 @@ button:disabled {
 .hub-tab:active { transform: none; box-shadow: none; }
 .theme-swatch {
     padding: 8px 18px;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -1287,7 +1288,7 @@ button:disabled {
     background: var(--surface);
     border: 2px solid var(--border);
     box-shadow: 8px 8px 0px var(--border);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     padding: 40px;
     max-width: 400px;
     width: 90%;
@@ -1316,7 +1317,7 @@ button:disabled {
     background: var(--surface);
     border: 4px solid var(--border);
     box-shadow: 8px 8px 0px var(--border);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font);
     padding: 40px;
     width: 280px;
     z-index: 9999;
