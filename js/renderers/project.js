@@ -1,4 +1,4 @@
-import { playCorrect, playIncorrect } from "../utils/sound.js";
+import { playRight as playCorrect, playWrong as playIncorrect } from "../sfx.js";
 import { initLineNumbers } from "../utils/lineNumbers.js";
 
 async function renderProject(lessonData, sectionId, userData, saveField, onReturn) {
