@@ -6,6 +6,7 @@ import { renderBlocks } from "./blocks.js";
 import {openSyllabus, getSectionPacedState } from "./syllabus.js";
 import {switchView, routeFromURL} from "./router.js";
 import {remReturnTo} from "./guest.js";
+import {playDone} from "./sfx.js"
 
 export async function saveLessonResult(finalScore) {
     if (!state.activeLessonData.path) { await saveQuizResult(finalScore); return; }
@@ -209,6 +210,7 @@ function isLessonLocked(lesson) {
 
 function renderEndScreenContent(finalScore, nature, actionBtn) {
     state.lessonScrollArea.innerHTML = "";
+    if (finalScore.correct > 0) playDone();
     state.lessonScrollArea.style.backgroundImage = `linear-gradient(rgba(10,10,10,0.45), rgba(10,10,10,0.45)), url("${nature.path}")`;
     state.lessonScrollArea.style.backgroundSize = "cover";
     state.lessonScrollArea.style.backgroundPosition = "center";
