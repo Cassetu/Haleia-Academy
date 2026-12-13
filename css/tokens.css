@@ -1,0 +1,25 @@
+:root {
+    --font: "Inter", system-ui, sans-serif;
+    --c-canvas: #FAFAFA;
+    --c-card: #FFF;
+    --c-ink: #141414;
+    --c-dim: #737373;
+    --c-line: #E5E5E5;
+    --c-line-hover: #A3A3A3;
+    --c-sage: #77BBA2;
+    --c-sand: #D9B26A;
+    --c-heather: #9A91C4;
+    --c-heather-ink: #564D8C;
+    --c-ok-bg: #EAF5EF;
+    --c-ok-line: #77BBA2;
+    --c-ok-ink: #14532D;
+    --c-bad-bg: #FEF2F2;
+    --c-bad-line: #DC2626;
+    --c-bad-ink: #B91C1C;
+    --r-card: 14px;
+    --r-btn: 12px;
+    --r-key: 5px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --t-press: 90ms;
+    --t-ui: 180ms;
+}
