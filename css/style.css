@@ -267,7 +267,7 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
 .explorer-view {
     max-width:1200px;
     margin: 0 auto;
-    padding 40px 32px 64px;
+    padding: 40px 32px 64px;
 }
 .explorer-title-block {
     margin-bottom: 24px;
