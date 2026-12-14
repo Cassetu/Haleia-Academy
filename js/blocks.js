@@ -47,6 +47,7 @@ function renderImageBlock(block) {
 
 function renderMultipleChoiceBlock(block) {
     const lessonContent = document.createElement("div");
+    lessonContent.className = "choice-list";
     block.options.forEach(option => {
         const button = document.createElement("button");
         renderRich(button, option.text);
@@ -214,7 +215,7 @@ function renderSubmitBlock(block) {
                     revealMath(targetBlock, res.expected);
                 }
                 const feedback = document.createElement("p");
-                feedback.className = "block-feedback";
+                feedback.className = isCorrect ? "block-feedback ok" : "block-feedback bad";
                 renderRich(feedback, feedbackText);
                 state.lessonScrollArea.appendChild(feedback);
             });
