@@ -160,7 +160,7 @@ export async function renderExplorer() {
             <div class="course-progress-wrapper card-prog-wrapper">
                 <div class="course-progress-fill progress-animator" data-target="${pct}%" style="width:0%;background:${barColor};"></div>
             </div>
-            <p class="card-prog-text" style="color:${barColor};">${pct}% complete</p>
+            <p class="card-prog-text">${pct}% complete</p>
         `;
 
         card.innerHTML = `

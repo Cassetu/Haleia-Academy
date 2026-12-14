@@ -265,122 +265,98 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
     to   { opacity: 1; transform: translateY(0); }
 }
 .explorer-view {
-    max-width:1440px;
+    max-width:1200px;
     margin: 0 auto;
-    padding 0;
+    padding 40px 32px 64px;
 }
 .explorer-title-block {
-    margin-bottom: 22px;
-    padding-bottom:14px;
-    border-bottom:1px solid #dddddd;
+    margin-bottom: 24px;
     display:flex;
     justify-content:space-between;
     align-items:flex-end;
+    flex-wrap: wrap;
+    gap:16px;
 }
 .explorer-kicker {
     display:block;
-    font-family: monospace;
-    font-size:11px;
-    font-weight: 700;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color: var(--text-dim);
-    margin:20px 0px 8px 0px;
+    font-size:14px;
+    color: var(--c-dim);
+    margin:0 0 6px 0;
 }
 .explorer-title {
-    font-size:38px;
-    font-weight: 900;
-    letter-spacing:-1.5px;
-    text-transform: uppercase;
+    font-size: 32px;
+    font-weight:700;
+    letter-spacing:-.03em;
     margin:0;
-}
-.explorer-header {
-    margin-bottom: 48px;
-    border-bottom: 1px solid #dddddd;
-    padding-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-.category-filters {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
 }
 .filters-row {
     display:flex;
     align-items:center;
-    flex-wrap:wrap;
-    gap: 22px;
-    margin-bottom: 22px;
-}
+    flex-wrap: wrap;
+    margin-bottom:8px;
 .filter-btn, .diff-btn {
-    padding: 0;
+    padding: 8px 14px;
     margin: 0;
-    background: none;
-    border: none;
-    box-shadow: none;
-    color: var(--text-dim, #888888);
-    cursor: pointer;
-    font-family:monospace;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    border-bottom: 2px solid transparent;
-    padding-bottom:3px;
-    transition: color 0.12s ease, border-color 0.12s ease;
-}
+    background:var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: vaR(--r-btn);
+    color:var(--c-dim);
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    transition: border-color var(--t-ui) var(--ease), color var(--t-ui) var(--ease);
 .filter-btn:hover, .diff-btn:hover {
-    color: var(--text-main);
+    color: var(--c-ink);
+    border-color: var(--c-line-hover);
 }
-.filter-btn:active, .diff-btn:active { transform: none; }
 .filter-btn.active, .diff-btn.active {
-    color: var(--text-main);
-    border-bottom-color: var(--accent);
+    color: var(---c-ink);
+    border-color: var(--c-ink);
 }
 #search-bar, #public-search-bar {
-    padding: 14px 16px;
     display:block;
-    background-color: var(--surface);
-    color: var(--text-main);
-    border: 1px solid #dddddd;
-    font-family: monospace;
-    font-size: 14px;
-    font-weight: bold;
+    width: 320px;
+    max-width:100%;
+    box-sizing:border-box;
+    padding: 12px 16px;
+    background-color: var(--c-card);
+    color:var(--c-ink);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-btn);
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
     outline: none;
-    width: 400px;
     box-shadow: none;
+    transition: border-color var(--t-ui) var(--ease);
 }
-#search-bar:focus, #public-search-bar:focus { border-color: var(--accent); }
-#search-bar::placeholder, #public-search-bar:focus { color: var(--text-dim); }
+#search-bar:focus, #public-search-bar:focus { border-color: var(--c-ink); }
+#search-bar::placeholder, #public-search-bar::placeholder { color: var(--c-dim); }
 .catalog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap:18px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:16px;
     margin-top: 24px;
 }
 .course-card, .practice-card {
-    background-color: var(--surface);
-    border: 1px solid #dddddd;
-    padding: 18px;
+    background-color: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-card);
+    padding: 20px;
     display: flex;
     flex-direction: column;
     box-shadow: none;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--t-ui) var(--ease);
 }
 .course-card:hover, .practice-card:hover {
-    border-color: var(--accent);
+    border-color: var(--c-line-hover);
 }
 .course-card h3, .practice-card h3 { margin-bottom: 8px; font-size: 20px; }
 .course-card p {
-    color: var(--text-main);
+    color: var(--c-ink);
     font-size: 14px;
     line-height: 1.6;
-    margin-bottom:16px;
+    margin-bottom: 16px;
     flex-grow: 1;
 }
 .syllabus-meta {
@@ -731,11 +707,12 @@ button:disabled {
 .p-dot.correct   { background-color: var(--accent); border-color: var(--accent); }
 .p-dot.incorrect { background-color: var(--border); border-color: var(--border); }
 .course-progress-wrapper {
-    margin-top: 8px;
-    width: 100%;
-    height: 8px;
-    background-color: #e8e8e8;
-    border: none;
+    height: 10px;
+    box-sizing: border-box;
+    background-color: var(--c-card);
+    border:1px solid var(--c-ink);
+    border-radius: 5px;
+    overflow: hidden;
 }
 .course-progress-fill {
     height: 100%;
@@ -790,14 +767,7 @@ button:disabled {
     max-width: 300px;
     margin-bottom: 20px;
 }
-.b-enroll-btn {
-    flex: 1;
-    background-color: var(--void) !important;
-    color: var(--surface) !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-.b-enroll-btn:hover { background-color: var(--accent) !important; color: #ffffff !important; }
+.b-enroll-btn { flex: 1; }
 .fb-code-block {
     background: var(--void);
     color: var(--surface);
@@ -1050,20 +1020,17 @@ button:disabled {
 .proj-instr-text { font-size: 13px; color: var(--text-main); line-height: 1.6; font-family: monospace; flex: 1; min-width: 200px; }
 .proj-instr-done { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 2px 8px; white-space: nowrap; flex-shrink: 0; }
 .diff-badge {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border: 1px solid var(--border);
+    font-size:12px;
+    font-weight:600;
+    padding:2px 8px;
+    border:1px solid var(--c-line);
+    border-radius: var(--r-key);
     margin-left: 8px;
     vertical-align: middle;
-    opacity: 0.6;
 }
-.diff-badge.beginner     { border-color: var(--accent); color: var(--accent); }
-.diff-badge.intermediate { border-color: var(--accent-orange); color: var(--accent-orange); }
-.diff-badge.advanced     { border-color: #ff4444; color: #ff4444; }
+.diff-badge.beginner { background: var(--c-ok-bg); border-color: var(--c-ok-line); color: var(--c-ok-ink); }
+.diff-badge.intermediate { background: #FBF3E0; border-color: var(--c-sand); color: #7A5A12; }
+.diff-badge.advanced { background: var(--c-bad-bg); border-color: var(--c-bad-line); color: var(--c-bad-ink); }
 .hub-tab {
     padding: 8px 20px;
     background: transparent;
@@ -1461,46 +1428,42 @@ button:disabled {
     overflow:hidden;
 }
 .card-bundle-tag {
-    font-size:10px;
-    color:var(--accent);
-    font-weight:900;
-    letter-spacing:1px;
+    font-size:13px;
+    color:var(--c-dim);
+    font-weight:500;
     margin-bottom:4px;
-    text-transform: uppercase;
 }
 .card-prog-wrapper { margin-top: auto;}
 .card-prog-text {
-    font-size:12px;
+    font-size:13px;
+    color: var(--c-dim);
     margin-top:6px;
-    margin-bottom:15px;
-    text-align: right;
+    margin-bottom:16px;
 }
 .card-action-wrap {display: flex;flex-direction:column;margin-top: auto; }
 .card-btn-group { display:flex; gap:10px;}
 .card-btn-cont {
     flex:2;
-    border-color:var(--text-dim);
-    color: var(--text-dim);
+    background-color: var(--c-sage);
+    border-color:var(--c-ink);
+    color: var(--c-ink);
 }
 .card-details-btn {
-    margin-top:2px;
-    background:transparent;
+    margin-top: 2px;
+    background: transparent;
     border:none;
-    font-family: monospace;
-    font-size:11px;
     box-shadow: none;
-    font-weight:bold;
-    color:var(--text-dim);
-    text-decoration: underline;
+    font-size:14px;
+    font-weight:500;
+    color: var(--c-dim);
+    text-decoration:underline;
+    text-underline-offset:3px;
     cursor:pointer;
-    text-transform:uppercase;
-    letter-spacing:1px;
-    padding:10px 52px 4px 6px;
+    padding: 10px 12px 4px 0;
 }
 .card-footer-badge {
-    font-size:10px;
-    padding: 2px 6px;
-    text-transform:uppercase;
+    font-size:12px;
+    padding: 2px 8px;
 }
 .hub-empty-state {text-align:center;padding:60px 0; }
 .hub-empty-text {

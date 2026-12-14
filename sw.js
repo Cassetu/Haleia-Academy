@@ -1,4 +1,4 @@
-const CACHE = "Haleia Academy-v12";
+const CACHE = "Haleia Academy-v13";
 
 
 const SKIP_CACHE = [
