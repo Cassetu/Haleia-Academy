@@ -679,7 +679,7 @@ button {
     min-height: 44px;
     padding: 8px 18px;
     box-sizing: border-box;
-    transition: transform var(--t-press) ease-out, border-color var (--t-ui) var(--ease), background-color var(--t-ui) var(--ease), opacity var(--t-ui) var(ease);
+    transition: transform var(--t-press) ease-out, border-color var (--t-ui) var(--ease), background-color var(--t-ui) var(--ease), opacity var(--t-ui) var(--ease);
 }
 button:where(:hover:not(:disabled)) { border-color: var(--c-line-hover);}
 button:where(:active:not(:disabled)) { transform: scale(.985);}
