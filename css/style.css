@@ -1291,7 +1291,7 @@ button:disabled {
 #onboardingCard {
     position: fixed;
     background: var(--c-card);
-    border: 4px solid var(--c-line);
+    border: 1px solid var(--c-line);
     border-radius: var(--r-card);
     font-family: var(--font);
     padding: 28px;
@@ -1387,7 +1387,8 @@ button:disabled {
 }
 .details-modal {
     background:var(--c-card);
-    border: 2px solid var(--c-line);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-card);
     width:100%;
     font-family: var(--font);
     max-height:90vh;
@@ -1398,8 +1399,8 @@ button:disabled {
 }
 .details-title {
     margin-top:0;
-    border-bottom:2px dashed var(--border);
-    padding-bottom:10px;
+    border-bottom:1px solid var(--c-line);
+    padding-bottom:12px;
     font-size:22px;
 }
 .details-meta-text { margin: 8px 0; }
