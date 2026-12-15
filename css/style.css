@@ -293,24 +293,28 @@ body.lesson-active #app-topbar { pointer-events: none; opacity: 0.7; }
     display:flex;
     align-items:center;
     flex-wrap: wrap;
+    gap: 8px;
     margin-bottom:8px;
+}
 .filter-btn, .diff-btn {
     padding: 8px 14px;
     margin: 0;
     background:var(--c-card);
     border: 1px solid var(--c-line);
-    border-radius: vaR(--r-btn);
+    border-radius: var(--r-btn);
+    box-shadow: none;
     color:var(--c-dim);
     cursor:pointer;
     font-size:14px;
     font-weight:600;
     transition: border-color var(--t-ui) var(--ease), color var(--t-ui) var(--ease);
+}
 .filter-btn:hover, .diff-btn:hover {
     color: var(--c-ink);
     border-color: var(--c-line-hover);
 }
 .filter-btn.active, .diff-btn.active {
-    color: var(---c-ink);
+    color: var(--c-ink);
     border-color: var(--c-ink);
 }
 #search-bar, #public-search-bar {
@@ -707,6 +711,8 @@ button:disabled {
 .p-dot.correct   { background-color: var(--accent); border-color: var(--accent); }
 .p-dot.incorrect { background-color: var(--border); border-color: var(--border); }
 .course-progress-wrapper {
+    margin-top: 8px;
+    width: 100%;
     height: 10px;
     box-sizing: border-box;
     background-color: var(--c-card);
@@ -1020,6 +1026,7 @@ button:disabled {
 .proj-instr-text { font-size: 13px; color: var(--text-main); line-height: 1.6; font-family: monospace; flex: 1; min-width: 200px; }
 .proj-instr-done { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 2px 8px; white-space: nowrap; flex-shrink: 0; }
 .diff-badge {
+    display:inline-block;
     font-size:12px;
     font-weight:600;
     padding:2px 8px;
