@@ -1250,7 +1250,7 @@ button:disabled {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(20, 20, 20, 0.45);
     z-index: 299;
 }
 #errorBox {
@@ -1258,13 +1258,16 @@ button:disabled {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: var(--surface);
-    border: 2px solid var(--border);
-    box-shadow: 8px 8px 0px var(--border);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-card);
     font-family: var(--font);
-    padding: 40px;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 28px;
     max-width: 400px;
     width: 90%;
+    box-sizing: border-box;
     z-index: 300;
     animation: errorBoxFadeIn 0.2s ease;
     display: flex;
@@ -1283,15 +1286,15 @@ button:disabled {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(20, 20, 20, 0.45);
 }
 #onboardingCard {
     position: fixed;
-    background: var(--surface);
-    border: 4px solid var(--border);
-    box-shadow: 8px 8px 0px var(--border);
+    background: var(--c-card);
+    border: 4px solid var(--c-line);
+    border-radius: var(--r-card);
     font-family: var(--font);
-    padding: 40px;
+    padding: 28px;
     width: 280px;
     z-index: 9999;
     display: flex;
@@ -1375,7 +1378,7 @@ button:disabled {
 .details-backdrop {
     position: fixed;
     inset:0;
-    background:rgba(0,0,0,.6);
+    background:rgba(20,20,20,.45);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -1383,49 +1386,51 @@ button:disabled {
     z-index:10000;
 }
 .details-modal {
-    background:var(--surface);
-    border: 2px solid var(--border);
+    background:var(--c-card);
+    border: 2px solid var(--c-line);
     width:100%;
-    font-family: monospace;
+    font-family: var(--font);
     max-height:90vh;
-    max-width:20vw;
+    max-width:480px;
     overflow-y:auto;
-    padding: 30px;
+    padding: 28px;
+    box-sizing:border-box;
 }
 .details-title {
     margin-top:0;
     border-bottom:2px dashed var(--border);
     padding-bottom:10px;
+    font-size:22px;
 }
 .details-meta-text { margin: 8px 0; }
 .details-meta-list { margin: 8px 0 0 20px;padding:0;}
 .details-meta-list li { margin-bottom: 4px; }
 .details-desc-box {
-    margin:20px 0;
-    padding:15px;
-    background: rgba(0,0,0,0.03);
-    border-left: 4px solid var(--accent);
+    margin: 20px 0;
+    padding: 14px 16px;
+    background: var(--c-canvas);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-btn);
 }
 .details-desc-label {
     display: block;
-    margin-bottom:8px;
-    text-transform:uppercase;
-    font-size:11px;
-    letter-spacing:1px;
-    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-dim);
 }
-.details-desc-text { line-height:1.5;font-size:14px;}
+.details-desc-text { line-height:1.6;font-size:15px;}
 .details-close-btn {
     margin-top:20px;
     width:100%;
-    font-weight:bold;
-    padding:12px;
-    background: transparent;
-    border:1px solid var(--border);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px;
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-btn);
     cursor: pointer;
-    text-transform: uppercase;
     box-shadow:none;
-    letter-spacing:1px;
 }
 .card-top-content { flex-grow:1; min-height:75px;}
 .card-title-clamp {
