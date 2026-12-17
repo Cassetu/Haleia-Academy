@@ -377,33 +377,32 @@
         <div id="view-lesson" class="view-layer" style="display: none; width: 100vw;"></div>
 
         <div id="view-settings" class="view-layer" style="display: none; width: 100vw; margin: 0 auto;">
-            <h2>System Settings</h2>
-            <div class="settings-section" style="margin-top: 30px; margin-bottom: 50px;">
-                <p style="color: var(--text-main); margin-bottom: 20px; font-size: 14px; font-weight: bold;">If you're reading this... Have a nice day! :)</p>
+            <div class="settings-wrap">
+                <h2 class="settings-title">System Settings</h2>
+                <p class="settings-note">If you're reading this... Have a nice day! :)</p>
 
-                <div style="margin-bottom:30px;">
-                    <p style="font-size: 12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;color:var(--text-dim);">Learning Structure</p>
-                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
-                        <input type="checkbox" id="settings-paced-mode" style="width:18px;height: 18px;accent-color:var(--accent);">
-                        <span style="font-size:14px ;font-weight:bold;">Enable Paced Mode (1 Lesson per course a day, renewal counter in hub)</span>
+                <div class="settings-group">
+                    <p class="settings-group-title">Learning Structure</p>
+                    <label class="settings-row">
+                        <input type="checkbox" id="settings-paced-mode">
+                        <span>Enable Paced Mode (1 Lesson per course a day, renewal counter in hub)</span>
                     </label>
                 </div>
 
-                <div style="margin-bottom:30px;">
-                    <p style="font-size: 12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom: 12px;color:var(--text-dim);">Sound</p>
-                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
-                        <input type="checkbox" id="settings-sound" style="width:18px;height: 18px;accent-color:var(--accent);">
-                        <span style="font-size:14px ;font-weight:bold;">Sound effects</span>
+                <div class="settings-group">
+                    <p class="settings-group-title">Sound</p>
+                    <label class="settings-row">
+                        <input type="checkbox" id="settings-sound">
+                        <span>Sound effects</span>
                     </label>
                 </div>
+
                 <div class="danger-zone">
                     <h3>Danger Zone</h3>
                     <p>Execute a complete purge. This will permanently erase all enrollments, scores, and progress. Cannot be undone.</p>
-                    <div id="wipe-auth-block" style="display: none; margin-top: 25px;">
-                        <p style="color: var(--text-dim); margin-bottom: 10px;">Type <strong>PURGE</strong> to confirm:</p>
-                        <input type="text" id="wipe-confirm-input" placeholder="..." spellcheck="false" autocomplete="off"
-                               style="padding: 10px; background: #ffffff; color: #ff4444; border: 1px solid var(--border); width: 100%; max-width: 300px; margin-bottom: 15px; outline: none; font-family: monospace;">
-                        <br>
+                    <div id="wipe-auth-block" style="display: none; margin-top: 20px;">
+                        <p>Type <strong>PURGE</strong> to confirm:</p>
+                        <input type="text" id="wipe-confirm-input" placeholder="..." spellcheck="false" autocomplete="off">
                         <button id="execute-wipe-btn" class="danger-btn" disabled>Execute Purge</button>
                     </div>
                     <button id="request-wipe-btn" class="danger-btn">Request Data Wipe</button>
