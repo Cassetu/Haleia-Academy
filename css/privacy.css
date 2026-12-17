@@ -1,48 +1,43 @@
-body.privacy-page {margin:0; background-color: #fff;}
+body.privacy-page {margin:0; background-color: var(--c-canvas);}
 .privacy-wrapper {
-    background-color: #fff;
-    color: #0a0a0a;
+    background-color: var(--c-canvas);
+    color: var(--c-ink);
     min-height: 100vh;
     font-family: var(--font);
     box-sizing: border-box;
 }
 .policy-body {
-    max-width:1000px;
-    margin: 80px auto 0;
-    padding-bottom: 120px;
+    max-width: 720px;
+    margin: 64px auto 0;
+    padding: 0 24px 96px;
 }
 .policy-heading {
-    font-size: 64px;
-    font-weight: 900;
-    letter-spacing: -3px;
-    text-transform: uppercase;
-    line-height: 0.9;
-    margin-bottom: 12px;
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    margin: 0 0 8px 0;
 }
 .policy-subheading {
-    font-size: 13px;
-    font-family: monospace;
-    color: #666;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-    border-bottom: 2px solid #0a0a0a;
+    font-size: 15px;
+    color: var(--c-dim);
+    margin: 0 0 32px 0;
+    border-bottom: 1px solid var(--c-line);
     padding-bottom: 20px;
 }
-.section {margin-bottom: 34px; padding-bottom: 34px; border-bottom: 1px solid #e0e0e0;}
+.section {margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--c-line);}
 .section:last-child { border-bottom:none;}
 .section-title {
-    font-size: 24px;
-    font-weight:900;
-    letter-spacing:-1px;
-    text-transform: uppercase;
-    margin-bottom:16px;
-    line-height: 1.1;
+    font-size: 20px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    margin: 0 0 12px 0;
+    line-height: 1.2;
 }
 .section-body {
-    font-family: monospace;
-    font-size: 14px;
-    line-height:1.9;
-    color:#333;
+    font-size: 16px;
+    line-height:1.7;
+    color: var(--c-ink);
 }
-.section-body p { margin-bottom: 14px;}
+.section-body p { margin-bottom: 12px;}
 .section-body p:last-child { margin-bottom: 0;}

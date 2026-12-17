@@ -1820,8 +1820,9 @@ button:disabled {
 .step-square.current { border-color: var(--c-ink); background: var(--c-sand); }
 .step-square.right { border-color: var(--c-ink); background: var(--c-sage); }
 .step-square.wrong { border-color: var(--c-bad-line); background: var(--c-bad-bg); }
-.green-div {background:#D1E7DD;border-radius:15px;padding:15px;margin:5px 10px;}
-.red-div {background:#F8D7DA;border-radius:15px;padding:15px;margin:5px 10px;}
+.green-div { background: var(--c-ok-bg); border: 1px solid var(--c-ok-line); border-radius: var(--r-card); padding: 16px; margin: 12px 0; }
+.red-div { background: var(--c-bad-bg); border: 1px solid var(--c-bad-line); border-radius: var(--r-card); padding: 16px; margin: 12px 0; }
+.green-div h3, .red-div h3 { margin: 0 0 8px 0; font-size: 16px; }
 .lesson-end-signin {margin-top:1.5rem;text-align:center;}
 .lesson-end-signin p {margin-bottom:.6rem; }
 .math-problem {margin: 18px 0;}
