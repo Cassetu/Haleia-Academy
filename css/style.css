@@ -1845,7 +1845,7 @@ button:disabled {
     background: var(--c-card);
     color: var(--c-ink);
     border: 1px solid var(--c-line);
-    border-radius; var(--r-card);
+    border-radius: var(--r-card);
     font-family: var(--font);
     font-size:16px;
     outline:none;
@@ -1948,5 +1948,5 @@ button:disabled {
     .lesson-title { white-space: normal; }
     .course-row { flex-wrap: wrap; }
     .row-main { flex-basis: calc(100% - 76px); }
-    .row-actions { flex-direction: row; align-items: center; justify-content: space-between; width:100%}
+    .row-actions { flex-direction: row; align-items: center; justify-content: space-between; width:100%;}
 }
