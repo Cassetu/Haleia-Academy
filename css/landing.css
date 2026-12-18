@@ -394,7 +394,7 @@
     border-top: 1px solid var(--c-line);
 }
 .landing-audience {max-width: 1300px; margin: 0 auto;}
-.landing-audience-tabs { flex-wrap: wrap;}
+.landing-audience-tabs { display:flex;gap: 8px; padding-bottom:20px; flex-wrap: wrap;}
 .landing-audience-tab { font-size:15px; font-weight:600; background:var(--c-card); border:1px solid var(--c-line); border-radius:var(--r-btn); padding:10px 16px; cursor:pointer; color:var(--c-dim); }
 .landing-audience-tab.active { color:var(--c-ink); background-color:var(--c-card); border-color:var(--c-ink); }
 .landing-audience-tab:hover { color:var(--c-ink); }
@@ -443,7 +443,6 @@
     .landing-audience-full, .landing-mission-full {padding: 40px 16px;}
     .landing-hero {flex-direction: column; gap: 28px;}
     .landing-stats { gap: 32px; flex-wrap:wrap;}
-    .landing-audience-tabs { overflow-x: auto;white-space:nowrap;}
     .landing-grid { grid-template-columns: 1fr; gap: 36px; }
     .landing-footer-top {flex-direction: column;gap: 32px;}
     .landing-footer-bottom {flex-direction: column;}
