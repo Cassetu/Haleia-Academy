@@ -1835,3 +1835,12 @@ button:disabled {
 .math-keys button {min-width:44px; min-height:44px; padding:8px 14px; font-size:16px;}
 .math-error {color:var(--c-bad-ink); margin:6px 0; min-height:1.4em; font-weight:600;}
 .math-solution {margin-top:14px; padding:14px 16px; border:1px solid var(--c-line); border-radius:var(--r-card); background:var(--c-canvas);}
+@media (max-width: 600px) {
+    .settings-wrap { padding: 24px 16px 48px; }
+    .explorer-view { padding: 24px 16px 48px; }
+    .lesson-scroll-area { padding: 20px; }
+    .lesson-bar { padding: 12px 16px; }
+    .syllabus-content-stage { padding: 20px; }
+    .syllabus-sidebar { max-height: none; overflow: visible; padding-bottom: 16px; }
+    .lesson-title { white-space: normal; }
+}

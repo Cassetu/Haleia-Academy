@@ -394,7 +394,7 @@
     border-top: 1px solid var(--c-line);
 }
 .landing-audience {max-width: 1300px; margin: 0 auto;}
-.landing-audience-tabs { display:flex;gap: 8px; padding-bottom:20px}
+.landing-audience-tabs { flex-wrap: wrap;}
 .landing-audience-tab { font-size:15px; font-weight:600; background:var(--c-card); border:1px solid var(--c-line); border-radius:var(--r-btn); padding:10px 16px; cursor:pointer; color:var(--c-dim); }
 .landing-audience-tab.active { color:var(--c-ink); background-color:var(--c-card); border-color:var(--c-ink); }
 .landing-audience-tab:hover { color:var(--c-ink); }
