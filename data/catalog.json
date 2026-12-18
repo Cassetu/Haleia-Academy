@@ -18,7 +18,7 @@
     "published": "10-3-2026",
     "updated": "10-3-2026",
     "sources": ["“14.4: Logical Fallacies.” Social Sci LibreTexts, 8 June 2019, https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_3e_(Barton_and_Tucker)/14%3A_Logical_Reasoning/14.04%3A_Logical_Fallacies. Accessed 26 Sept. 2026.\n"],
-    "category": "other",
+    "category": "logic",
     "difficulty": "beginner",
     "description": "The Science of Logical Reasoning",
     "indexFile": "data/logic/index.json"
@@ -30,7 +30,7 @@
     "published": "10-25-2026",
     "updated": "10-25-2026",
     "sources": ["https://www.khanacademy.org/math/cc-2nd-grade-math"],
-    "category": "other",
+    "category": "math",
     "difficulty": "beginner",
     "description": "2nd Grade Math",
     "indexFile": "data/2nd-grade-math/index.json"
