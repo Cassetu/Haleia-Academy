@@ -96,6 +96,8 @@ navExplorer?.addEventListener("click", async e => {
     e.preventDefault();
     closeAllDropdowns();
     await loadCatalog();
+    state.exploreCat = null;;
+    state.exploreQuery = "";
     await renderExplorer();
     switchView("view-explorer");
     setActiveNavBtn(navExplorer);

@@ -20,5 +20,7 @@ export const state = {
     lessonSquares: null,
     pendingAuthAction: null,
     activeCategory: "all",
-    activeDifficulty: "all"
+    activeDifficulty: "all",
+    exploreCat: null,
+    exploreQuery: ""
 };
