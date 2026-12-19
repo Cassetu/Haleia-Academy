@@ -2,7 +2,7 @@ import {$,navExplorer,navActiveBtn,activeDropdown,activeDropItems,activeCountBad
 import {state} from "./state.js";
 import {showConfirmDialog} from "./ui.js";
 import {saveField,makeBlankUd} from "./userData.js";
-import {loadCatalog,getCourseProgress,renderExplorer} from "./catalog.js";
+import {loadCatalog,getCourseProgress,renderExplorer,resetExplore} from "./catalog.js";
 import {openCourseHome} from "./syllabus.js";
 import {openHub} from "./hub.js";
 import {startOnboarding} from "./onboarding.js";
@@ -96,8 +96,7 @@ navExplorer?.addEventListener("click", async e => {
     e.preventDefault();
     closeAllDropdowns();
     await loadCatalog();
-    state.exploreCat = null;;
-    state.exploreQuery = "";
+    resetExplore();
     await renderExplorer();
     switchView("view-explorer");
     setActiveNavBtn(navExplorer);

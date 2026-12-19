@@ -196,36 +196,105 @@ function courseRow(entry, info) {
         </div>`;
 }
 
-function paintExplorer(infos, keepFocus) {
+const PAGE = 7;
+const LEVELS = ["beginner", "intermediate", "advanced"];
+const STATUSES = [["notstarted", "Not started"], ["enrolled", "Enrolled"], ["bundles", "Bundles only"]];
+
+function statusOk(s, entry, info) {
+    const enrolled = state.ud.enrolled.includes(entry.id);
+    if (s === "notstarted") return !enrolled;
+    if (s === "enrolled") return enrolled;
+    return info.sections > 1;
+}
+
+function resetPaging() {
+    state.exploreShown = PAGE;
+}
+
+function filterList(all, infos) {
     const q = (state.exploreQuery || "").trim().toLowerCase();
+    const cat = state.exploreCat;
+    let list = all;
+    if (cat && cat !== "all") list = list.filter(c => (c.category || "other") === cat);
+    if (q) list = list.filter(c => `${c.title} ${c.description || ""}`.toLowerCase().includes(q));
+    if (state.exploreLevels.length) list = list.filter(c => state.exploreLevels.includes(c.difficulty));
+    if (state.exploreStatus.length) list = list.filter(c => state.exploreStatus.some(s => statusOk(s, c, infos[c.id])));
+    return list;
+}
+
+function sideHtml(all) {
+    const cat = state.exploreCat || "all";
+    const wide = window.matchMedia("(min-width: 801px)").matches;
+    const open = state.exploreSideOpen ?? wide;
+    let html = `<details class="side" id="explore-side" ${open ? "open" : ""}><summary>Categories and filters</summary>`;
+    html += `<p class="side-label">Categories</p>`;
+    html += `<button class="side-cat ${cat === "all" ? "on" : ""}" data-act="cat" data-cat="all"><span class="side-name">All courses</span><i>${all.length}</i></button>`;
+    CATEGORIES.forEach(c => {
+        const n = all.filter(x => (x.category || "other") === c.id).length;
+        html += `<button class="side-cat ${cat === c.id ? "on" : ""}" data-act="cat" data-cat="${c.id}">${subjectIcon(c.id, 26)}<span class="side-name">${c.name}</span><i>${n}</i></button>`;
+    });
+    html += `<p class="side-label">Level</p>`;
+    LEVELS.forEach(l => {
+        html += `<label class="side-check"><input type="checkbox" data-lvl="${l}" ${state.exploreLevels.includes(l) ? "checked" : ""}>${l[0].toUpperCase() + l.slice(1)}</label>`;
+    });
+    html += `<p class="side-label">Status</p>`;
+    STATUSES.forEach(([id, name]) => {
+        html += `<label class="side-check"><input type="checkbox" data-stat="${id}" ${state.exploreStatus.includes(id) ? "checked" : ""}>${name}</label>`;
+    });
+    return html + `</details>`;
+}
+
+function chipsHtml() {
+    const cat = state.exploreCat;
+    let chips = "";
+    if (cat && cat !== "all") chips += `<button class="chip" data-act="rm-cat">${categoryName(cat)} &times;</button>`;
+    state.exploreLevels.forEach(l => chips += `<button class="chip" data-act="rm-lvl" data-v="${l}">${l[0].toUpperCase() + l.slice(1)} &times;</button>`);
+    state.exploreStatus.forEach(s => chips += `<button class="chip" data-act="rm-stat" data-v="${s}">${STATUSES.find(x => x[0] === s)[1]} &times;</button>`);
+    if (!chips) return "";
+    return `<div class="chip-row">${chips}<button class="crumb-btn" data-act="clear">Clear all</button></div>`;
+}
+
+function paintExplorer(infos, keepFocus) {
+    const q = (state.exploreQuery || "").trim();
     const cat = state.exploreCat;
     const all = [...state.catalogData].sort((a, b) => dateNum(b.updated) - dateNum(a.updated));
     const mine = all.filter(c => state.ud.enrolled.includes(c.id));
+    const listMode = q || cat || state.exploreLevels.length || state.exploreStatus.length;
+    let html = "";
 
-    let html = `
+    if (listMode) {
+        const list = filterList(all, infos);
+        const shown = list.slice(0, state.exploreShown);
+        let heading = "All courses";
+        if (cat && cat !== "all") heading = categoryName(cat);
+        if (q) heading = "Results";
+        html = `
+        <div class="explore-wrap explore-split">
+            ${sideHtml(all)}
+            <div class="explore-main">
+                <div class="crumbs"><button class="crumb-btn" data-act="home">Explore</button><span>&gt;</span><b>${heading}</b></div>
+                <div class="list-top"><h1 class="explore-title">${heading}</h1><span class="list-count">${plural(list.length, "course")}</span></div>
+                <input type="text" id="explore-search" class="explore-search" placeholder="Search ${cat && cat !== "all" ? categoryName(cat) : plural(all.length, "course")}" spellcheck="false" autocomplete="off">
+                ${chipsHtml()}
+                <p class="slot-line">${mine.length} of 4 slots used. <button class="crumb-btn" data-act="home">See your courses</button></p>`;
+        html += list.length
+            ? `<div class="row-list">${shown.map(c => courseRow(c, infos[c.id])).join("")}</div>`
+            : `<p class="empty-note">No courses match.</p>`;
+        if (list.length > PAGE) {
+            html += `
+                <div class="more-row">
+                    <span>Showing ${shown.length} of ${list.length}</span>
+                    ${shown.length < list.length ? `<button class="more-btn" data-act="more">Show more</button>` : ""}
+                </div>`;
+        }
+        html += `</div></div>`;
+    } else {
+        html = `
         <div class="explore-wrap">
             <h1 class="explore-title">Explore</h1>
             <p class="explore-sub">${plural(all.length, "course")} in ${CATEGORIES.length} categories.</p>
             <input type="text" id="explore-search" class="explore-search" placeholder="Search ${plural(all.length, "course")}" spellcheck="false" autocomplete="off">`;
 
-    if (q || cat) {
-        let list = all;
-        let heading = "All courses";
-        if (cat && cat !== "all") {
-            list = list.filter(c => (c.category || "other") === cat);
-            heading = categoryName(cat);
-        }
-        if (q) {
-            list = list.filter(c => `${c.title} ${c.description || ""}`.toLowerCase().includes(q));
-            heading = "Results";
-        }
-        html += `
-            <div class="crumbs"><button class="crumb-btn" data-act="home">Explore</button><span>&gt;</span><b>${heading}</b></div>
-            <div class="list-head"><h2>${heading}</h2><span>${plural(list.length, "course")}</span></div>`;
-        html += list.length
-            ? `<div class="row-list">${list.map(c => courseRow(c, infos[c.id])).join("")}</div>`
-            : `<p class="empty-note">No courses here yet.</p>`;
-    } else {
         if (mine.length) {
             html += `
             <section class="yc-panel">
@@ -254,16 +323,17 @@ function paintExplorer(infos, keepFocus) {
 
         html += `
             <div class="list-head"><h2>Recently updated</h2><button class="crumb-btn" data-act="all">See all ${all.length}</button></div>
-            <div class="row-list">${all.slice(0, 4).map(c => courseRow(c, infos[c.id])).join("")}</div>`;
+            <div class="row-list">${all.slice(0, 4).map(c => courseRow(c, infos[c.id])).join("")}</div>
+        </div>`;
     }
 
-    html += `</div>`;
     viewExplorer.innerHTML = html;
 
     const box = document.getElementById("explore-search");
     box.value = state.exploreQuery || "";
     box.addEventListener("input", () => {
         state.exploreQuery = box.value;
+        resetPaging();
         paintExplorer(lastInfos, true);
     });
     if (keepFocus) {
@@ -278,6 +348,21 @@ function paintExplorer(infos, keepFocus) {
     }, 50);
 }
 
+export function resetExplore() {
+    state.exploreCat = null;
+    state.exploreQuery = "";
+    state.exploreLevels = [];
+    state.exploreStatus = [];
+    state.exploreShown = PAGE;
+}
+
+function clearFilters() {
+    state.exploreCat = "all";
+    state.exploreLevels = [];
+    state.exploreStatus = [];
+    resetPaging();
+}
+
 viewExplorer.onclick = e => {
     const el = e.target.closest("[data-act]");
     if (!el) return;
@@ -287,10 +372,28 @@ viewExplorer.onclick = e => {
     else if (act === "enroll") enrollInCourse(entry);
     else if (act === "drop") unenrollFromCourse(entry);
     else if (act === "details") showCourseDetails(entry);
-    else if (act === "cat") { state.exploreCat = el.dataset.cat; paintExplorer(lastInfos); }
-    else if (act === "all") { state.exploreCat = "all"; paintExplorer(lastInfos); }
-    else if (act === "home") { state.exploreCat = null; state.exploreQuery = ""; paintExplorer(lastInfos); }
+    else if (act === "cat") { state.exploreCat = el.dataset.cat; resetPaging(); paintExplorer(lastInfos); }
+    else if (act === "all") { clearFilters(); paintExplorer(lastInfos); }
+    else if (act === "more") { state.exploreShown += PAGE; paintExplorer(lastInfos); }
+    else if (act === "rm-cat") { state.exploreCat = "all"; resetPaging(); paintExplorer(lastInfos); }
+    else if (act === "rm-lvl") { state.exploreLevels = state.exploreLevels.filter(x => x !== el.dataset.v); resetPaging(); paintExplorer(lastInfos); }
+    else if (act === "rm-stat") { state.exploreStatus = state.exploreStatus.filter(x => x !== el.dataset.v); resetPaging(); paintExplorer(lastInfos); }
+    else if (act === "clear") { clearFilters(); paintExplorer(lastInfos); }
+    else if (act === "home") { resetExplore(); paintExplorer(lastInfos); }
 };
+
+viewExplorer.onchange = e => {
+    const box = e.target;
+    if (box.dataset.lvl) state.exploreLevels = LEVELS.filter(l => l === box.dataset.lvl ? box.checked : state.exploreLevels.includes(l));
+    else if (box.dataset.stat) state.exploreStatus = STATUSES.map(x => x[0]).filter(s => s === box.dataset.stat ? box.checked : state.exploreStatus.includes(s));
+    else return;
+    resetPaging();
+    paintExplorer(lastInfos);
+};
+
+viewExplorer.addEventListener("toggle", e => {
+    if (e.target.id === "explore-side") state.exploreSideOpen = e.target.open;
+}, true);
 
 export async function renderExplorer() {
     const token = ++renderToken;

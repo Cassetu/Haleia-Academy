@@ -22,5 +22,9 @@ export const state = {
     activeCategory: "all",
     activeDifficulty: "all",
     exploreCat: null,
-    exploreQuery: ""
+    exploreQuery: "",
+    exploreLevels: [],
+    exploreStatus: [],
+    exploreShown: 7,
+    exploreSideOpen: null
 };
