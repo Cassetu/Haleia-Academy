@@ -384,19 +384,21 @@
             </div>
         </div>
 
-        <div id="view-hub" class="view-layer" style="display: none; padding: 40px; max-width: 1800px; margin: 0 auto;">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;border-bottom:4px solid var(--border);padding-bottom:16px;">
-                <h2 style="margin:0;">Hub</h2>
-                <div style="display:flex;gap:0;">
-                    <button class="hub-tab active" data-hubtab="practice">Practice</button>
-                    <button class="hub-tab" data-hubtab="docs">Documentation</button>
+        <div id="view-hub" class="view-layer" style="display: none;">
+            <div class="hub-wrap">
+                <div class="hub-head">
+                    <h2>Hub</h2>
+                    <div class="hub-tabs">
+                        <button class="hub-tab active" data-hubtab="practice">Practice</button>
+                        <button class="hub-tab" data-hubtab="docs">Documentation</button>
+                    </div>
                 </div>
-            </div>
-            <div id="hub-practice-panel">
-                <div id="practice-content" class="catalog-grid"></div>
-            </div>
-            <div id="hub-docs-panel" style="display:none;">
-                <div id="docs-content"></div>
+                <div id="hub-practice-panel">
+                    <div id="practice-content"></div>
+                </div>
+                <div id="hub-docs-panel" style="display:none;">
+                    <div id="docs-content"></div>
+                </div>
             </div>
         </div>
 

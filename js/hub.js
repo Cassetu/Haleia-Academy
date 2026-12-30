@@ -5,6 +5,7 @@ import { saveField } from "./userData.js";
 import { shuffleArray } from "./utils/parse.js";
 import { startLesson } from "./lesson.js";
 import { loadIndex } from "./catalog.js";
+import { subjectIcon } from "./icons.js";
 
 export async function generateModuleExam(sectionId, data) {
     const allQ = await collectQuestions(data, getDefaultPracticeSettings());
@@ -16,6 +17,7 @@ export async function generateModuleExam(sectionId, data) {
 function getDefaultPracticeSettings() {
     return { mcq: true, fill_blank: true, spot_bug: true };
 }
+let countdownTimer = null;
 
 export async function openHub(tab) {
     history.pushState({}, "", `?view=hub&tab=${tab}`);
@@ -40,7 +42,7 @@ async function buildPracticePanel() {
     if (!state.ud.enrolled.length) {
         content.innerHTML = `
             <div class="hub-empty-state">
-                <img src="assets/abstract/abstract2.svg" alt="abstract empty" width="25%" height="25%">
+                ${subjectIcon("other", 56)}
                 <p class="hub-empty-text">No Courses Active.</p>
             </div>
         `;
@@ -70,6 +72,7 @@ async function buildPracticePanel() {
             if (el) el.textContent = `${hours}h ${minutes}m ${seconds}s`;
         }
         updateCountdown();
+        clearInterval(countdownTimer);
         setInterval(updateCountdown, 1000);
     } else {
         banner.innerHTML = `
@@ -87,15 +90,16 @@ async function buildPracticePanel() {
     });
 
     const card = document.createElement("div");
+    card.className = "practice-card";
     card.innerHTML = `
         <h3>Practice Hub</h3>
         <p class="practice-card-sub">All Enrolled Courses Combined</p>
         <p class="practice-card-record">Highest Survival Record: ${maxSurvival}</p>
         <div class="practice-settings">
             <div class="practice-settings-title">Include question types</div>
-            <label><input type="checkbox" class="ps-check" data-type="mcq" ${globalSettings.mcq ? "checked" : ""}> Multiple Choice</label>
-            <label><input type="checkbox" class="ps-check" data-type="fill_blank" ${globalSettings.fill_blank ? "checked" : ""}> Fill in the Blank</label>
-            <label><input type="checkbox" class="ps-check" data-type="spot_bug" ${globalSettings.spot_bug ? "checked" : ""}> Spot the Bug</label>
+            <label class="side-check"><input type="checkbox" class="ps-check" data-type="mcq" ${globalSettings.mcq ? "checked" : ""}> Multiple Choice</label>
+            <label class="side-check"><input type="checkbox" class="ps-check" data-type="fill_blank" ${globalSettings.fill_blank ? "checked" : ""}> Fill in the Blank</label>
+            <label class="side-check"><input type="checkbox" class="ps-check" data-type="spot_bug" ${globalSettings.spot_bug ? "checked" : ""}> Spot the Bug</label>
         </div>
     `;
 
@@ -112,6 +116,7 @@ async function buildPracticePanel() {
 
     const std = document.createElement("button");
     std.innerText = "standard";
+    std.className = "card-btn-cont";
     std.onclick = () => compileStandardPractice();
 
     const sur = document.createElement("button");
