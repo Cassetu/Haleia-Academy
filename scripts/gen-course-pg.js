@@ -31,7 +31,7 @@ function linkify(text) {
     }).trim();
 }
 
-function lessonOf(sub) {
+function lessonsOf(sub) {
     return (sub.lessons || []).filter(l => l.type !== "project");
 }
 

@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://novaraedu.org/</loc>
-    </url>
-    <url>
-        <loc>https://novaraedu.org/html/about.html</loc>
-    </url>
-    <url>
-        <loc>https://novaraedu.org/html/privacy.html</loc>
-    </url>
+  <url>
+    <loc>https://novaraedu.org/</loc>
+  </url>
+  <url>
+    <loc>https://novaraedu.org/html/about.html</loc>
+  </url>
+  <url>
+    <loc>https://novaraedu.org/html/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://novaraedu.org/course/test-lessons/</loc>
+  </url>
+  <url>
+    <loc>https://novaraedu.org/course/logic/</loc>
+  </url>
+  <url>
+    <loc>https://novaraedu.org/course/2nd-grade-math/</loc>
+  </url>
 </urlset>
