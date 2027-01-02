@@ -1,0 +1,107 @@
+body { background: var(--c-canvas); }
+.cp-main {
+    display:flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1216px;
+    margin:0 auto;
+    padding: 40px 32px 64px;
+    box-sizing: border-box;
+}
+.cp-col { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.cp-col > a, .cp-col > div, .cp-col > p { margin: 0; }
+.cp-back { font-size: 15px; font-weight: 500; color: var(--c-ink); text-decoration: none; }
+.cp-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cp-top { display: flex; align-items: center; gap: 18px; }
+.cp-top .subj-icon { flex: none; }
+.cp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.cp-tags span {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border: 1px solid var(--c-line);
+    border-radius: 6px;
+    background: var(--c-card);
+    color: var(--c-dim);
+}
+.cp-col h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.03em; margin: 0; }
+.cp-col h2 { font-size: 24px; letter-spacing: -.02em; margin: 0 0 8px 0; }
+.cp-desc { font-size: 18px; line-height: 1.55; max-width: 620px; }
+.cp-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.cp-start, .cp-enroll {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 4px 24px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--c-ink);
+    text-decoration: none;
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-btn);
+    background: var(--c-card);
+    transition: border-color var(--t-ui) var(--ease), transform var(--t-press) ease-out;
+}
+.cp-start { background: var(--c-sage); border-color: var(--c-ink); }
+.cp-enroll:hover { border-color: var(--c-line-hover); }
+.cp-start:hover { filter: brightness(.96); }
+.cp-start:active, .cp-enroll:active { transform: scale(.985); }
+.cp-list { border-top: 1px solid var(--c-line); margin-top: 12px; }
+.cp-sec { border-bottom: 1px solid var(--c-line); padding: 14px 0; }
+.cp-sec summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    cursor: pointer;
+    list-style: none;
+}
+.cp-sec summary::-webkit-details-marker { display: none; }
+.cp-sec summary b { flex: 1 1 auto; font-size: 18px; }
+.cp-sec summary span { font-size: 14px; color: var(--c-dim); }
+.cp-sec summary::after { content: "\203A"; font-size: 20px; line-height: 1; }
+.cp-sec[open] summary::after { content: "\25BE"; font-size: 16px; }
+.cp-subs { column-count: 2; column-gap: 32px; padding: 4px 0 12px 0; }
+.cp-sub { break-inside: avoid; margin-bottom: 14px; }
+.cp-sub b { font-size: 15px; }
+.cp-sub ul { margin: 4px 0 0 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--c-dim); }
+.cp-sources { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.cp-sources a { color: var(--c-ink); text-decoration-color: var(--c-line-hover); text-underline-offset: 3px; }
+.cp-sources a:hover { text-decoration-color: var(--c-ink); }
+.cp-side { flex: 0 0 320px; width: 320px; max-width: 100%; position: sticky; top: 24px; }
+.cp-glance {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-card);
+    padding: 24px;
+}
+.cp-glance h2 { font-size: 18px; margin: 0 0 4px 0; }
+.cp-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 15px;
+}
+.cp-row span { color: var(--c-dim); }
+.cp-row b { font-weight: 600; text-align: right; }
+.cp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    padding: 20px 32px;
+    border-top: 1px solid var(--c-line);
+    background: var(--c-card);
+    font-size: 15px;
+}
+.cp-foot a { color: var(--c-ink); text-decoration-color: var(--c-line-hover); text-underline-offset: 3px; }
+@media (max-width: 800px) {
+    .cp-main { padding: 24px 16px 48px; gap: 32px; }
+    .cp-side { position: static; flex-basis: 100%; width: 100%; }
+    .cp-subs { column-count: 1; }
+    .cp-col h1 { font-size: 32px; }
+    .cp-foot { padding: 20px 16px; }
+}

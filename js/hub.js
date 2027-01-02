@@ -73,7 +73,7 @@ async function buildPracticePanel() {
         }
         updateCountdown();
         clearInterval(countdownTimer);
-        setInterval(updateCountdown, 1000);
+        countdownTimer = setInterval(updateCountdown, 1000);
     } else {
         banner.innerHTML = `
             <div class="hub-banner-title">For Paced Mode Users</div>
